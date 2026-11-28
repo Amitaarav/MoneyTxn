@@ -7,7 +7,15 @@
     "lint": "turbo lint",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "db:generate": "cd packages/db && npx prisma generate && cd ../..",
-    "start-user-app": "cd ./apps/user-app && npm run dev"
+    "start-user-app": "cd ./apps/user-app && npm run dev",
+    "loadtest:smoke": "k6 run load-tests/scenarios/smoke.js",
+    "loadtest:user-app": "k6 run load-tests/scenarios/user-app-load.js",
+    "loadtest:webhook": "k6 run load-tests/scenarios/webhook-stress.js",
+    "loadtest:soak": "k6 run load-tests/scenarios/soak.js",
+    "loadtest:docker:smoke": "docker compose --profile loadtest run --rm k6 run /scripts/scenarios/smoke.js",
+    "loadtest:docker:user-app": "docker compose --profile loadtest run --rm k6 run /scripts/scenarios/user-app-load.js",
+    "loadtest:docker:webhook": "docker compose --profile loadtest run --rm k6 run /scripts/scenarios/webhook-stress.js",
+    "loadtest:docker:soak": "docker compose --profile loadtest run --rm k6 run /scripts/scenarios/soak.js"
   },
   "devDependencies": {
     "@repo/eslint-config": "*",
