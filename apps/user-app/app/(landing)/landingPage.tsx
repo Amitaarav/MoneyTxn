@@ -1,18 +1,19 @@
-import HeroSection from './components/HeroSection';
-import FeaturesSection from './components/FeatureSection';
-import HowItWorks from './components/HowItWorkSection';
-import TrustSection from './components/TrustSection';
-import Footer from './components/FooterSection';
-import { Toaster } from './components/ui/toaster';
-export const LandingPage = () => {
+import { HeroSection } from "./components/HeroSection";
+import { FeatureSection } from "./components/FeatureSection";
+import { HowItWorkSection } from "./components/HowItWorkSection";
+import { SecurityArchitectureSection } from "./components/SecurityArchitectureSection";
+import { TrustSection } from "./components/TrustSection";
+import { FooterSection } from "./components/FooterSection";
+
+export function LandingPage() {
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen bg-[#F5F6F2] dark:bg-[#0A0E0D]">
       <HeroSection />
-      <FeaturesSection />
-      <HowItWorks />
+      <FeatureSection />
+      <HowItWorkSection />
+      <SecurityArchitectureSection />
       <TrustSection />
-      <Footer />
-      <Toaster />
+      <FooterSection />
     </main>
   );
 }

@@ -1,194 +1,86 @@
-"use client";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
-import { Shield, Users, Star, Lock, Fingerprint, ActivitySquare, BadgeCheck } from "lucide-react";
-import { useState } from "react";
-
-const testimonials = [
+const scenarios = [
   {
-    name: "Sarah Johnson",
-    route: "USA → India",
-    rating: 5,
-    text: "I've been sending money to my family in India for 2 years. Always fast, always reliable — I don't even think twice anymore.",
-    initials: "SJ",
+    role: "Independent Designer · Bengaluru",
+    flow: "Client milestone deposit → Instant P2P split",
+    detail:
+      "Receive ₹25,000 via HDFC OnRamp, track settlement from Processing to Success, and pay collaborators by +91 number in one click.",
   },
   {
-    name: "Carlos Rodriguez",
-    route: "Spain → Mexico",
-    rating: 5,
-    text: "Best exchange rates I've found anywhere. Transfers are instant and the support team actually picks up the phone.",
-    initials: "CR",
+    role: "D2C Supplier · Surat & Jaipur",
+    flow: "Wallet float → Scheduled OffRamp payout",
+    detail:
+      "Hold working INR balance with clear locked-vs-available visibility before withdrawing to a linked bank account.",
   },
   {
-    name: "Maria Chen",
-    route: "Canada → Philippines",
-    rating: 5,
-    text: "So easy to use. My grandmother receives the money within minutes every single time. That peace of mind is worth everything.",
-    initials: "MC",
+    role: "Everyday Household · Pune & Delhi",
+    flow: "Monthly allowance & shared bills",
+    detail:
+      "Send ₹1,500 or ₹5,000 across cities with an auditable ledger of every rupee sent, received, or reversed.",
   },
 ];
 
-const stats = [
-  { icon: Users, value: "50M+", label: "Happy customers" },
-  { icon: Shield, value: "99.9%", label: "Success rate" },
-  { icon: Star, value: "4.9/5", label: "User rating" },
-];
-
-const securityFeatures = [
-  { icon: Lock, label: "256-bit SSL encryption" },
-  { icon: Fingerprint, label: "Two-factor authentication" },
-  { icon: ActivitySquare, label: "Real-time fraud monitoring" },
-  { icon: BadgeCheck, label: "Fully licensed & regulated" },
-];
-
-export default function TrustSection() {
-  const [active, setActive] = useState(0);
-  const t = testimonials[active]!;
-
+export function TrustSection() {
   return (
-    <section className="relative bg-white py-24 lg:py-32 overflow-hidden">
-      {/* Grid background */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-40"
-        style={{
-          backgroundImage:
-            "linear-gradient(#e8e8f0 1px, transparent 1px), linear-gradient(90deg, #e8e8f0 1px, transparent 1px)",
-          backgroundSize: "80px 80px",
-        }}
-      />
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-600/[0.04] blur-3xl rounded-full pointer-events-none" />
-
-      <div className="relative z-10 max-w-[1180px] mx-auto px-6">
-
-        {/* Header */}
-        <div className="max-w-xl mb-20">
-          <p className="text-[11px] font-semibold tracking-[0.1em] uppercase text-blue-600 mb-4">
-            Trust & security
-          </p>
-          <h2
-            className="font-normal text-gray-950 mb-5 leading-[1.06] tracking-tight"
-            style={{
-              fontFamily: "'Georgia', 'Times New Roman', serif",
-              fontSize: "clamp(36px, 4.5vw, 58px)",
-            }}
-          >
-            Trusted by millions,{" "}
-            <em className="italic text-blue-600">built to last.</em>
-          </h2>
-          <p className="text-[16px] text-gray-400 font-light leading-relaxed">
-            Our commitment to security and reliability has made us the world's
-            most trusted money transfer platform.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-
-          {/* ── Left column ── */}
-          <div className="flex flex-col gap-4">
-
-            {/* Stat strip */}
-            <div className="grid grid-cols-3 border border-gray-200 rounded-2xl overflow-hidden divide-x divide-gray-200">
-              {stats.map(({ icon: Icon, value, label }) => (
-                <div key={label} className="bg-white px-6 py-7 flex flex-col gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-blue-50 flex items-center justify-center">
-                    <Icon size={17} className="text-blue-600" />
-                  </div>
-                  <div>
-                    <div
-                      className="text-[28px] font-normal text-gray-950 leading-none tracking-tight mb-1"
-                      style={{ fontFamily: "'Georgia', serif" }}
-                    >
-                      {value}
-                    </div>
-                    <div className="text-[12.5px] text-gray-400">{label}</div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Security features card */}
-            <div className="border border-gray-200 rounded-2xl bg-white p-8">
-              <p className="text-[11px] font-semibold tracking-[0.08em] uppercase text-gray-400 mb-6">
-                Security features
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {securityFeatures.map(({ icon: Icon, label }) => (
-                  <div
-                    key={label}
-                    className="flex items-center gap-3 bg-gray-50 border border-gray-100 rounded-xl px-4 py-3"
-                  >
-                    <div className="w-7 h-7 rounded-lg bg-emerald-50 flex items-center justify-center flex-shrink-0">
-                      <Icon size={13} className="text-emerald-600" />
-                    </div>
-                    <span className="text-[13px] font-medium text-gray-700 tracking-tight">{label}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
+    <section className="bg-[#FFFFFF] dark:bg-[#111816] py-16 sm:py-24 border-b border-[#DCE2DC] dark:border-[#1E2A26]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+        <div>
+          <div className="max-w-2xl mb-10">
+            <h2 className="font-display text-[32px] sm:text-[40px] font-semibold text-[#111815] dark:text-[#E7ECE9] leading-[1.12] tracking-tight">
+              Designed for how India actually moves money
+            </h2>
+            <p className="mt-3 text-[15.5px] text-[#42524B] dark:text-[#9FB2AA] leading-relaxed">
+              Representative workflows supported by MoneyTxn&apos;s current wallet, bank ramp, and P2P transfer engine.
+            </p>
           </div>
 
-          {/* ── Right column: Testimonials ── */}
-          <div className="border border-gray-200 rounded-2xl bg-white overflow-hidden">
-
-            {/* Active testimonial */}
-            <div className="p-8 border-b border-gray-100">
-              <p className="text-[11px] font-semibold tracking-[0.08em] uppercase text-gray-400 mb-6">
-                Customer stories
-              </p>
-
-              {/* Stars */}
-              <div className="flex items-center gap-0.5 mb-5">
-                {Array.from({ length: t.rating }).map((_, i) => (
-                  <Star key={i} size={14} className="fill-amber-400 text-amber-400" />
-                ))}
-              </div>
-
-              {/* Quote */}
-              <blockquote
-                className="text-[17px] text-gray-800 leading-relaxed font-light mb-8"
-                style={{ fontFamily: "'Georgia', serif" }}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {scenarios.map((s) => (
+              <div
+                key={s.role}
+                className="border border-[#DCE2DC] dark:border-[#202D29] rounded-2xl p-6 bg-[#F9FAF8] dark:bg-[#0C1210] space-y-3"
               >
-                "{t.text}"
-              </blockquote>
-
-              {/* Author */}
-              <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-full bg-blue-600 flex items-center justify-center text-white text-[12px] font-semibold flex-shrink-0">
-                  {t.initials}
+                <div className="text-[12.5px] font-semibold text-[#0A4D3C] dark:text-[#6EE7B7]">
+                  {s.role}
                 </div>
-                <div>
-                  <div className="text-[13.5px] font-medium text-gray-900">{t.name}</div>
-                  <div className="text-[12px] text-gray-400">{t.route}</div>
-                </div>
+                <h3 className="font-display text-[18px] font-semibold text-[#111815] dark:text-[#E7ECE9]">
+                  {s.flow}
+                </h3>
+                <p className="text-[13.5px] text-[#42524B] dark:text-[#9FB2AA] leading-relaxed">
+                  {s.detail}
+                </p>
               </div>
-            </div>
+            ))}
+          </div>
+        </div>
 
-            {/* Testimonial tabs */}
-            <div className="divide-y divide-gray-100">
-              {testimonials.map((item, index) => (
-                <button
-                  key={index}
-                  onClick={() => setActive(index)}
-                  className={`w-full flex items-center gap-4 px-8 py-4 text-left transition-colors duration-150 ${
-                    index === active ? "bg-gray-50" : "bg-white hover:bg-gray-50/60"
-                  }`}
-                >
-                  {/* Active indicator */}
-                  <div
-                    className={`w-0.5 h-8 rounded-full flex-shrink-0 transition-colors duration-200 ${
-                      index === active ? "bg-blue-600" : "bg-gray-200"
-                    }`}
-                  />
-                  <div className="min-w-0">
-                    <div className={`text-[13px] font-medium tracking-tight ${index === active ? "text-gray-900" : "text-gray-400"}`}>
-                      {item.name}
-                    </div>
-                    <div className="text-[12px] text-gray-400">{item.route}</div>
-                  </div>
-                </button>
-              ))}
-            </div>
+        {/* Bottom conversion band */}
+        <div className="rounded-2xl bg-[#0A3D30] dark:bg-[#0E241E] p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6 border border-[#125242] dark:border-[#1B3D32]">
+          <div className="space-y-2 max-w-xl">
+            <h3 className="font-display text-[26px] sm:text-[32px] font-semibold text-white leading-tight tracking-tight">
+              Ready to test an atomic INR wallet?
+            </h3>
+            <p className="text-[14.5px] text-[#B7D7CC] leading-relaxed">
+              Create an account with your mobile number, fund your wallet via OnRamp, and inspect every transaction state in real time.
+            </p>
+          </div>
 
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href="/signup"
+              className="pressable inline-flex items-center gap-2 bg-[#22A67E] hover:bg-[#1B8A68] text-[#052B22] text-[14.5px] font-semibold px-6 py-3.5 rounded-full"
+            >
+              <span>Open INR wallet</span>
+              <ArrowRight size={15} />
+            </Link>
+            <Link
+              href="/signin"
+              className="pressable inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 text-white border border-white/20 text-[14.5px] font-medium px-5 py-3.5 rounded-full"
+            >
+              <span>Sign in</span>
+            </Link>
           </div>
         </div>
       </div>

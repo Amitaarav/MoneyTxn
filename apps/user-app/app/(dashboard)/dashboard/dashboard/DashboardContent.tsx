@@ -1,16 +1,17 @@
-'use client';
+"use client";
 
 import {
   IndianRupee,
-  CreditCard,
+  Lock,
   Plus,
-  ArrowUpRight,
+  Wallet,
   Send,
   History,
-} from 'lucide-react';
-import RecentTransactions from './RecentTransactions';
-import SpendingChart from './SpendingChart';
-import QuickActions from './QuickActions';
+} from "lucide-react";
+import { useRouter } from "next/navigation";
+import RecentTransactions from "./RecentTransactions";
+import SpendingChart from "./SpendingChart";
+import QuickActions from "./QuickActions";
 
 interface DashboardContentProps {
   balance: { amount: number; locked: number };
@@ -18,168 +19,153 @@ interface DashboardContentProps {
   spendingStats: any[];
 }
 
+const formatINR = (paise: number) =>
+  (paise / 100).toLocaleString("en-IN", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  });
+
 export default function DashboardContent({
   balance,
   recentTransactions,
   spendingStats,
 }: DashboardContentProps) {
-  const available = (balance.amount / 100).toFixed(2);
-  const locked = (balance.locked / 100).toFixed(2);
-  const total = ((balance.amount + balance.locked) / 100).toFixed(2);
+  const router = useRouter();
+  const available = formatINR(balance.amount);
+  const locked = formatINR(balance.locked);
+  const total = formatINR(balance.amount + balance.locked);
 
   const stats = [
     {
-      title: 'Available Balance',
+      title: "Available Balance",
       value: `₹${available}`,
-      sub: 'Ready to use',
+      sub: "Ready for P2P or payout",
       icon: IndianRupee,
-      iconBg: 'bg-emerald-50',
-      iconColor: 'text-emerald-600',
+      badgeClass:
+        "bg-[#EEF6F3] dark:bg-[#132B24] text-[#0A4D3C] dark:text-[#6EE7B7]",
     },
     {
-      title: 'Locked Balance',
+      title: "Locked Balance",
       value: `₹${locked}`,
-      sub: 'Pending clearance',
-      icon: CreditCard,
-      iconBg: 'bg-amber-50',
-      iconColor: 'text-amber-600',
+      sub: "Pending bank settlement",
+      icon: Lock,
+      badgeClass:
+        "bg-[#FEF3C7] dark:bg-[#2E2009] text-[#B45309] dark:text-[#FBBF24]",
     },
     {
-      title: 'Total Portfolio',
+      title: "Total Wallet",
       value: `₹${total}`,
-      sub: 'All accounts',
-      icon: ArrowUpRight,
-      iconBg: 'bg-blue-50',
-      iconColor: 'text-blue-600',
+      sub: "Available + Locked INR",
+      icon: Wallet,
+      badgeClass:
+        "bg-[#EAECE5] dark:bg-[#17211E] text-[#24322C] dark:text-[#CBD6D1]",
     },
   ];
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6 max-w-6xl">
+      {/* Header strip */}
+      <div className="bg-[#0A3D30] dark:bg-[#0E241E] rounded-2xl p-6 sm:p-8 border border-[#125242] dark:border-[#1B3D32] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+        <div className="space-y-1.5">
+          <h1 className="font-display text-[26px] sm:text-[32px] font-semibold text-white leading-tight tracking-tight">
+            Your INR Wallet
+          </h1>
+          <p className="text-[14px] text-[#B7D7CC] max-w-md">
+            Send money to any +91 mobile number, add bank funds, or inspect live ledger settlements.
+          </p>
+        </div>
 
-      {/* ── Welcome banner ── */}
-      <div className="relative overflow-hidden bg-gray-950 rounded-2xl p-8 border border-white/[0.06]">
-        {/* Dot grid */}
-        <div
-          className="absolute inset-0 pointer-events-none opacity-[0.07]"
-          style={{
-            backgroundImage: "radial-gradient(circle, #ffffff 1px, transparent 1px)",
-            backgroundSize: "28px 28px",
-          }}
-        />
-        {/* Glow */}
-        <div className="absolute top-0 right-0 w-[400px] h-[300px] bg-blue-600/10 blur-3xl rounded-full pointer-events-none" />
-
-        <div className="relative z-10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-          <div>
-            <p className="text-[11px] font-semibold tracking-[0.1em] uppercase text-blue-400 mb-3">
-              Dashboard
-            </p>
-            <h2
-              className="font-normal text-white leading-[1.06] tracking-tight mb-2"
-              style={{ fontFamily: "'Georgia', serif", fontSize: "clamp(26px, 3.5vw, 38px)" }}
-            >
-              Welcome <em className="italic text-blue-400">back.</em>
-            </h2>
-            <p className="text-[14px] text-gray-500 font-light max-w-sm">
-              Track your balance, send money, and manage transfers — all in one place.
-            </p>
-          </div>
-
-          {/* Quick action buttons */}
-          <div className="flex items-center gap-3 flex-shrink-0">
-            <button className="inline-flex items-center gap-2 bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.08] text-white text-[13.5px] font-medium tracking-tight px-4 py-2.5 rounded-xl transition-all duration-150">
-              <Send size={14} />
-              Send
-            </button>
-            <button className="inline-flex items-center gap-2 bg-blue-600 hover:bg-blue-700 text-white text-[13.5px] font-medium tracking-tight px-4 py-2.5 rounded-xl transition-all duration-150 hover:shadow-[0_4px_16px_rgba(37,99,235,0.3)]">
-              <Plus size={14} />
-              Add Money
-            </button>
-          </div>
+        <div className="flex flex-wrap items-center gap-2.5 flex-shrink-0">
+          <button
+            type="button"
+            onClick={() => router.push("/p2p")}
+            className="pressable inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 border border-white/15 text-white text-[13.5px] font-medium px-4 py-2.5 rounded-xl"
+          >
+            <Send size={14} />
+            <span>P2P Send</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => router.push("/transfer")}
+            className="pressable inline-flex items-center gap-2 bg-[#22A67E] hover:bg-[#1B8A68] text-[#052B22] text-[13.5px] font-semibold px-4 py-2.5 rounded-xl"
+          >
+            <Plus size={14} />
+            <span>Add Money</span>
+          </button>
         </div>
       </div>
 
-      {/* ── Stats row ── */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-px bg-gray-200 border border-gray-200 rounded-2xl overflow-hidden">
-        {stats.map(({ title, value, sub, icon: Icon, iconBg, iconColor }) => (
-          <div key={title} className="bg-white px-6 py-6 flex flex-col gap-4">
+      {/* Stats row */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {stats.map(({ title, value, sub, icon: Icon, badgeClass }) => (
+          <div
+            key={title}
+            className="bg-[#FFFFFF] dark:bg-[#111816] border border-[#DCE2DC] dark:border-[#202D29] rounded-2xl p-5 flex flex-col gap-3"
+          >
             <div className="flex items-center justify-between">
-              <p className="text-[11px] font-semibold tracking-[0.08em] uppercase text-gray-400">
+              <span className="text-[13px] font-medium text-[#55665F] dark:text-[#92A69E]">
                 {title}
-              </p>
-              <div className={`w-8 h-8 rounded-lg ${iconBg} flex items-center justify-center`}>
-                <Icon size={15} className={iconColor} />
+              </span>
+              <div
+                className={`w-8 h-8 rounded-lg flex items-center justify-center ${badgeClass}`}
+              >
+                <Icon size={15} />
               </div>
             </div>
             <div>
-              <div
-                className="text-[28px] font-normal text-gray-950 leading-none tracking-tight mb-1"
-                style={{ fontFamily: "'Georgia', serif" }}
-              >
+              <div className="text-[26px] font-semibold text-[#111815] dark:text-[#E7ECE9] leading-none tracking-tight tabular-nums">
                 {value}
               </div>
-              <p className="text-[12.5px] text-gray-400">{sub}</p>
+              <p className="mt-1.5 text-[12px] text-[#64766E] dark:text-[#8CA097]">
+                {sub}
+              </p>
             </div>
           </div>
         ))}
       </div>
 
-      {/* ── Main grid ── */}
+      {/* Main grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
-        {/* Chart + Transactions */}
-        <div className="lg:col-span-2 flex flex-col gap-4">
-          <div className="border border-gray-200 rounded-2xl overflow-hidden bg-white">
-            <div className="px-6 pt-6 pb-2 border-b border-gray-100">
-              <p className="text-[11px] font-semibold tracking-[0.08em] uppercase text-gray-400 mb-1">
-                Spending overview
-              </p>
-              <h3 className="text-[15px] font-medium text-gray-900 tracking-tight">
+        <div className="lg:col-span-2 flex flex-col gap-6">
+          <div className="border border-[#DCE2DC] dark:border-[#202D29] rounded-2xl overflow-hidden bg-[#FFFFFF] dark:bg-[#111816]">
+            <div className="px-6 py-4 border-b border-[#EAECE5] dark:border-[#1E2A26]">
+              <h2 className="text-[15px] font-semibold text-[#111815] dark:text-[#E7ECE9]">
                 Monthly activity
-              </h3>
+              </h2>
             </div>
-            <div className="p-4">
-              <SpendingChart stats={spendingStats} />
-            </div>
+            <SpendingChart stats={spendingStats} />
           </div>
 
-          <div className="border border-gray-200 rounded-2xl overflow-hidden bg-white">
-            <div className="px-6 pt-6 pb-2 border-b border-gray-100 flex items-center justify-between">
-              <div>
-                <p className="text-[11px] font-semibold tracking-[0.08em] uppercase text-gray-400 mb-1">
-                  History
-                </p>
-                <h3 className="text-[15px] font-medium text-gray-900 tracking-tight">
-                  Recent transactions
-                </h3>
-              </div>
-              <button className="inline-flex items-center gap-1.5 text-[12.5px] text-blue-600 hover:text-blue-700 font-medium transition-colors">
-                <History size={12} />
-                View all
+          <div className="border border-[#DCE2DC] dark:border-[#202D29] rounded-2xl overflow-hidden bg-[#FFFFFF] dark:bg-[#111816]">
+            <div className="px-6 py-4 border-b border-[#EAECE5] dark:border-[#1E2A26] flex items-center justify-between">
+              <h2 className="text-[15px] font-semibold text-[#111815] dark:text-[#E7ECE9]">
+                Recent transactions
+              </h2>
+              <button
+                type="button"
+                onClick={() => router.push("/transaction")}
+                className="pressable inline-flex items-center gap-1.5 text-[12.5px] text-[#0A4D3C] dark:text-[#22A67E] hover:underline font-semibold rounded-lg px-2 py-1"
+              >
+                <History size={13} />
+                <span>View all</span>
               </button>
             </div>
             <RecentTransactions transactions={recentTransactions} />
           </div>
         </div>
 
-        {/* Quick Actions */}
         <div className="lg:col-span-1">
-          <div className="border border-gray-200 rounded-2xl overflow-hidden bg-white h-full">
-            <div className="px-6 pt-6 pb-2 border-b border-gray-100">
-              <p className="text-[11px] font-semibold tracking-[0.08em] uppercase text-gray-400 mb-1">
-                Actions
-              </p>
-              <h3 className="text-[15px] font-medium text-gray-900 tracking-tight">
+          <div className="border border-[#DCE2DC] dark:border-[#202D29] rounded-2xl overflow-hidden bg-[#FFFFFF] dark:bg-[#111816] h-full">
+            <div className="px-6 py-4 border-b border-[#EAECE5] dark:border-[#1E2A26]">
+              <h2 className="text-[15px] font-semibold text-[#111815] dark:text-[#E7ECE9]">
                 Quick actions
-              </h3>
+              </h2>
             </div>
-            <div className="p-4">
+            <div className="p-3">
               <QuickActions />
             </div>
           </div>
         </div>
-
       </div>
     </div>
   );

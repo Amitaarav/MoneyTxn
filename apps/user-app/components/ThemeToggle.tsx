@@ -1,30 +1,32 @@
-'use client';
+"use client";
 
-import { useTheme } from 'next-themes';
-import { useEffect, useState } from 'react';
-import { Sun, Moon } from 'lucide-react';
+import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
+import { Sun, Moon } from "lucide-react";
 
 export default function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
 
-  if (!mounted) return null;
+  if (!mounted) {
+    return (
+      <div className="w-9 h-9 rounded-full border border-[#DCE2DC] dark:border-[#24312D]" />
+    );
+  }
 
-  const isLight = theme === 'light';
+  const isDark = resolvedTheme === "dark";
 
   return (
     <button
-      onClick={() => setTheme(isLight ? 'dark' : 'light')}
-      className="p-1 border rounded-full bg-gray-600 dark:bg-gray-100 hover:scale-105 transition"
-      title={`Switch to ${isLight ? 'dark' : 'light'} mode`}
+      type="button"
+      onClick={() => setTheme(isDark ? "light" : "dark")}
+      className="pressable w-9 h-9 rounded-full flex items-center justify-center border border-[#DCE2DC] dark:border-[#24312D] bg-[#FFFFFF] dark:bg-[#111816] text-[#24322C] dark:text-[#CBD6D1] hover:border-[#0E624D] dark:hover:border-[#22A67E]"
+      aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
+      title={`Switch to ${isDark ? "light" : "dark"} mode`}
     >
-      {isLight ? (
-        <Moon className="w-5 h-5 text-white dark:text-gray-800" />
-      ) : (
-        <Sun className="w-5 h-5 text-black dark:text-gray-800" />
-      )}
+      {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
     </button>
   );
 }

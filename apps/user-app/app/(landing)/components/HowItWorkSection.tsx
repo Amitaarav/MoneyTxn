@@ -1,114 +1,85 @@
-import { UserPlus, CreditCard, Send, CheckCircle, ArrowRight } from "lucide-react";
+import { Landmark, Send, History } from "lucide-react";
 
 const steps = [
   {
-    icon: UserPlus,
-    step: "01",
-    title: "Sign Up",
-    description: "Create your free account in just 2 minutes with basic identity verification.",
+    step: "1",
+    icon: Landmark,
+    title: "Add INR from your bank",
+    description:
+      "Initiate an OnRamp deposit from HDFC or Axis. MoneyTxn creates a Processing ledger entry with a unique token and credits your wallet once the bank webhook confirms settlement.",
+    stateTag: "Processing → Success",
   },
   {
-    icon: CreditCard,
-    step: "02",
-    title: "Add Payment Method",
-    description: "Securely link your bank account, debit card, or digital wallet.",
-  },
-  {
+    step: "2",
     icon: Send,
-    step: "03",
-    title: "Send Money",
-    description: "Enter recipient details and amount, then hit send. Done.",
+    title: "Pay any +91 mobile number",
+    description:
+      "Send INR directly to another registered user by phone number. Both sender debit and receiver credit commit together inside one atomic PostgreSQL transaction.",
+    stateTag: "Atomic P2P Commit",
   },
   {
-    icon: CheckCircle,
-    step: "04",
-    title: "Money Delivered",
-    description: "Your recipient receives funds instantly — anywhere in the world.",
+    step: "3",
+    icon: History,
+    title: "Withdraw or audit anytime",
+    description:
+      "Move funds back to your bank via OffRamp—amount is locked upfront while the bank processes payout, and every rupee remains traceable in your ledger history.",
+    stateTag: "Locked → Settled / Reversed",
   },
 ];
 
-export default function HowItWorks() {
+export function HowItWorkSection() {
   return (
-    <section className="relative bg-white py-24 lg:py-32 overflow-hidden">
-      {/* Subtle grid background — consistent with hero */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-40"
-        style={{
-          backgroundImage:
-            "linear-gradient(#e8e8f0 1px, transparent 1px), linear-gradient(90deg, #e8e8f0 1px, transparent 1px)",
-          backgroundSize: "80px 80px",
-        }}
-      />
-      {/* Bottom glow */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-blue-600/[0.04] blur-3xl rounded-full pointer-events-none" />
-
-      <div className="relative z-10 max-w-[1180px] mx-auto px-6">
-
-        {/* Header */}
-        <div className="max-w-xl mb-20">
-          <p className="text-[11px] font-semibold tracking-[0.1em] uppercase text-blue-600 mb-4">
-            How it works
-          </p>
-          <h2
-            className="font-normal text-gray-950 mb-5 leading-[1.06] tracking-tight"
-            style={{
-              fontFamily: "'Georgia', 'Times New Roman', serif",
-              fontSize: "clamp(36px, 4.5vw, 58px)",
-            }}
-          >
-            Four steps to send <em className="italic text-blue-600">anywhere.</em>
+    <section
+      id="how-it-works"
+      className="bg-[#FFFFFF] dark:bg-[#111816] py-16 sm:py-24 border-b border-[#DCE2DC] dark:border-[#1E2A26]"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl mb-12">
+          <h2 className="font-display text-[32px] sm:text-[40px] font-semibold text-[#111815] dark:text-[#E7ECE9] leading-[1.12] tracking-tight">
+            How every rupee moves through MoneyTxn
           </h2>
-          <p className="text-[16px] text-gray-400 font-light leading-relaxed">
-            International transfers used to be complicated. We made them as simple as sending a text.
+          <p className="mt-3 text-[15.5px] text-[#42524B] dark:text-[#9FB2AA] leading-relaxed">
+            Three straightforward stages from bank deposit to instant P2P transfer and auditable payout.
           </p>
         </div>
 
-        {/* Steps grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-gray-200 border border-gray-200 rounded-2xl overflow-hidden mb-8">
-          {steps.map(({ icon: Icon, step, title, description }, index) => (
-            <div
-              key={index}
-              className="relative bg-white p-8 group hover:bg-gray-50/80 transition-colors duration-200 flex flex-col gap-6"
-            >
-              {/* Step number — top right */}
-              <span
-                className="absolute top-6 right-7 text-[11px] font-semibold tracking-[0.06em] text-gray-300"
-                style={{ fontFamily: "'Georgia', serif" }}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {steps.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.step}
+                className="bg-[#F5F6F2] dark:bg-[#0C1210] border border-[#DCE2DC] dark:border-[#202D29] rounded-2xl p-6 flex flex-col justify-between gap-6"
               >
-                {step}
-              </span>
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div className="w-10 h-10 rounded-xl bg-[#0A4D3C] dark:bg-[#22A67E] text-white dark:text-[#052B22] flex items-center justify-center">
+                      <Icon size={18} />
+                    </div>
+                    <span className="font-mono text-[12px] font-semibold text-[#55665F] dark:text-[#8CA097]">
+                      Step {item.step} of 3
+                    </span>
+                  </div>
 
-              {/* Icon */}
-              <div className="w-11 h-11 rounded-xl bg-blue-50 flex items-center justify-center group-hover:bg-blue-100 transition-colors duration-200">
-                <Icon size={20} className="text-blue-600" />
-              </div>
-
-              {/* Text */}
-              <div className="flex flex-col gap-2">
-                <h3 className="text-[15px] font-medium text-gray-900 tracking-tight">{title}</h3>
-                <p className="text-[13.5px] text-gray-400 leading-relaxed font-light">{description}</p>
-              </div>
-
-              {/* Arrow connector — desktop only, not on last */}
-              {index < steps.length - 1 && (
-                <div className="hidden lg:flex absolute top-8 -right-3 z-10 w-6 h-6 rounded-full bg-white border border-gray-200 items-center justify-center shadow-sm">
-                  <ArrowRight size={11} className="text-gray-400" />
+                  <div className="space-y-2">
+                    <h3 className="font-display text-[20px] font-semibold text-[#111815] dark:text-[#E7ECE9] tracking-tight">
+                      {item.title}
+                    </h3>
+                    <p className="text-[14px] text-[#42524B] dark:text-[#9FB2AA] leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
                 </div>
-              )}
-            </div>
-          ))}
-        </div>
 
-        {/* Footer badge */}
-        <div className="flex items-center gap-3">
-          <div className="inline-flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-full px-4 py-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_0_3px_rgba(16,185,129,0.2)]" />
-            <span className="text-[13px] font-medium text-gray-500">
-              Average transfer time: <span className="text-gray-900">30 seconds</span>
-            </span>
-          </div>
+                <div className="pt-4 border-t border-[#E2E7E2] dark:border-[#1E2A26]">
+                  <span className="font-mono text-[11.5px] text-[#0A4D3C] dark:text-[#6EE7B7]">
+                    {item.stateTag}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
         </div>
-
       </div>
     </section>
   );

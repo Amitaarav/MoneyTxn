@@ -3,10 +3,10 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
-import { Input, Button, Label } from "@repo/ui";
+import { Input } from "@repo/ui";
 import { toast } from "sonner";
 import Link from "next/link";
-import { ArrowRight, Phone, Lock, Shield } from "lucide-react";
+import { ArrowRight, Phone, Lock, ShieldCheck, CheckCircle2 } from "lucide-react";
 
 export default function SignIn() {
   const router = useRouter();
@@ -25,203 +25,170 @@ export default function SignIn() {
       if (res?.error) {
         toast.error(res.error);
       } else {
-        toast.success("Signed in successfully");
+        toast.success("Signed in to your INR wallet");
         router.push("/dashboard");
       }
     } catch {
-      toast.error("Something went wrong");
+      toast.error("Unable to reach authentication service. Please retry.");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-white flex">
-
-      {/* ── Left panel: branding ── */}
-      <div className="hidden lg:flex flex-col justify-between w-[420px] flex-shrink-0 bg-gray-950 p-12 relative overflow-hidden">
-        {/* Dot grid */}
+    <div className="min-h-[calc(100vh-4rem)] bg-[#F5F6F2] dark:bg-[#0A0E0D] flex">
+      {/* Left panel: Sovereign Mint ledger identity */}
+      <div className="hidden lg:flex flex-col justify-between w-[440px] flex-shrink-0 bg-[#0A3D30] dark:bg-[#081F19] p-12 relative overflow-hidden border-r border-[#125242] dark:border-[#14332A]">
         <div
           className="absolute inset-0 pointer-events-none opacity-[0.07]"
           style={{
-            backgroundImage: "radial-gradient(circle, #ffffff 1px, transparent 1px)",
-            backgroundSize: "28px 28px",
+            backgroundImage:
+              "linear-gradient(to right, #ffffff 1px, transparent 1px), linear-gradient(to bottom, #ffffff 1px, transparent 1px)",
+            backgroundSize: "40px 40px",
           }}
         />
-        <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-blue-600/10 blur-3xl rounded-full pointer-events-none" />
 
-        {/* Logo */}
-        <div className="relative z-10 flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center">
-            <span className="text-white text-[11px] font-bold tracking-tight">TXN</span>
+        <div className="relative z-10 flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-lg bg-[#22A67E] flex items-center justify-center">
+            <span className="font-display text-[#052B22] text-[15px] font-bold leading-none">
+              ₹
+            </span>
           </div>
-          <span
-            className="text-[18px] font-normal text-white tracking-tight"
-            style={{ fontFamily: "'Georgia', serif" }}
-          >
-            Money<span className="text-blue-400">TXN</span>
+          <span className="font-display text-[19px] font-semibold text-white tracking-tight">
+            Money<span className="text-[#6EE7B7]">Txn</span>
           </span>
         </div>
 
-        {/* Middle copy */}
-        <div className="relative z-10">
-          <h2
-            className="font-normal text-white leading-[1.08] tracking-tight mb-4"
-            style={{ fontFamily: "'Georgia', serif", fontSize: "36px" }}
-          >
-            Move money <em className="italic text-blue-400">instantly,</em><br />
-            anywhere.
+        <div className="relative z-10 space-y-6">
+          <h2 className="font-display text-[34px] font-semibold text-white leading-[1.1] tracking-tight">
+            Every rupee accounted for, to the last paisa.
           </h2>
-          <p className="text-[14px] text-gray-500 font-light leading-relaxed">
-            Trusted by 50M+ customers across 190 countries.
+          <p className="text-[14.5px] text-[#B7D7CC] leading-relaxed">
+            Sign in with your registered Indian mobile number to send INR peer-to-peer, add bank funds, and track live settlement states.
           </p>
+
+          <div className="pt-2 space-y-3 border-t border-white/10">
+            {[
+              "Paise-exact integer ledger (₹1 = 100 paise)",
+              "Atomic PostgreSQL row locks on every P2P debit",
+              "Explicit Processing, Success & Reversed states",
+            ].map((item) => (
+              <div key={item} className="flex items-start gap-2.5 text-[13px] text-[#D7EDE4]">
+                <CheckCircle2 size={15} className="text-[#6EE7B7] mt-0.5 flex-shrink-0" />
+                <span>{item}</span>
+              </div>
+            ))}
+          </div>
         </div>
 
-        {/* Bottom trust badge */}
-        <div className="relative z-10 flex items-center gap-2">
-          <Shield size={13} className="text-emerald-500" />
-          <span className="text-[12px] text-gray-600">256-bit encrypted · Licensed by FinCEN</span>
+        <div className="relative z-10 flex items-center gap-2 text-[12px] text-[#9CC7B8]">
+          <ShieldCheck size={14} className="text-[#6EE7B7]" />
+          <span>Bcrypt password hashing · HMAC-verified bank callbacks</span>
         </div>
       </div>
 
-      {/* ── Right panel: form ── */}
-      <div className="flex-1 flex items-center justify-center px-6 py-16 relative">
-        {/* Subtle grid */}
-        <div
-          className="absolute inset-0 pointer-events-none opacity-40"
-          style={{
-            backgroundImage:
-              "linear-gradient(#e8e8f0 1px, transparent 1px), linear-gradient(90deg, #e8e8f0 1px, transparent 1px)",
-            backgroundSize: "80px 80px",
-          }}
-        />
-
-        <div className="relative z-10 w-full max-w-[380px]">
-
-          {/* Mobile logo */}
-          <div className="lg:hidden flex items-center gap-2 mb-10">
-            <div className="w-7 h-7 rounded-lg bg-blue-600 flex items-center justify-center">
-              <span className="text-white text-[11px] font-bold tracking-tight">TXN</span>
-            </div>
-            <span
-              className="text-[18px] font-normal text-gray-950 tracking-tight"
-              style={{ fontFamily: "'Georgia', serif" }}
-            >
-              Money<span className="text-blue-600">TXN</span>
-            </span>
-          </div>
-
-          {/* Heading */}
-          <div className="mb-8">
-            <p className="text-[11px] font-semibold tracking-[0.1em] uppercase text-blue-600 mb-3">
-              Welcome back
-            </p>
-            <h1
-              className="font-normal text-gray-950 leading-tight tracking-tight"
-              style={{ fontFamily: "'Georgia', serif", fontSize: "32px" }}
-            >
-              Sign in to your account
+      {/* Right panel: Sign-in form */}
+      <div className="flex-1 flex items-center justify-center px-5 py-12 sm:px-8">
+        <div className="w-full max-w-[400px] bg-[#FFFFFF] dark:bg-[#111816] border border-[#DCE2DC] dark:border-[#202D29] rounded-2xl p-7 sm:p-9 shadow-[0_8px_30px_rgba(10,45,35,0.06)] dark:shadow-none">
+          <div className="mb-7">
+            <h1 className="font-display text-[28px] font-semibold text-[#111815] dark:text-[#E7ECE9] leading-tight tracking-tight">
+              Sign in to MoneyTxn
             </h1>
+            <p className="mt-1.5 text-[13.5px] text-[#55665F] dark:text-[#92A69E]">
+              Enter your mobile number and password to open your INR wallet.
+            </p>
           </div>
 
-          {/* Form */}
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-
-            {/* Phone */}
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="number" className="text-[12.5px] font-medium text-gray-700 tracking-tight">
-                Phone number
+              <label
+                htmlFor="number"
+                className="text-[13px] font-medium text-[#24322C] dark:text-[#CBD6D1]"
+              >
+                Mobile number
               </label>
               <div className="relative">
-                <Phone size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+                <Phone
+                  size={15}
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6B7E76] pointer-events-none"
+                />
                 <Input
                   id="number"
                   type="tel"
-                  placeholder="+1 (555) 000-0000"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  placeholder="+91 98765 43210"
                   value={formData.number}
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                     setFormData({ ...formData, number: e.target.value })
                   }
                   required
-                  className="pl-9 h-11 text-[14px] text-gray-900 bg-white border border-gray-200 rounded-xl focus:border-blue-500 focus:ring-0 placeholder:text-gray-400"
+                  className="tabular-nums pl-10 h-11 text-[14px] text-[#111815] dark:text-[#E7ECE9] bg-[#F9FAF8] dark:bg-[#0C1210] border border-[#D4DCD5] dark:border-[#263530] rounded-xl focus:border-[#0A4D3C] dark:focus:border-[#22A67E] focus:ring-0 placeholder:text-[#8A9B93]"
                 />
               </div>
             </div>
 
-            {/* Password */}
             <div className="flex flex-col gap-1.5">
-              <div className="flex items-center justify-between">
-                <label htmlFor="password" className="text-[12.5px] font-medium text-gray-700 tracking-tight">
-                  Password
-                </label>
-                <a href="#" className="text-[12px] text-blue-600 hover:text-blue-700 transition-colors">
-                  Forgot password?
-                </a>
-              </div>
+              <label
+                htmlFor="password"
+                className="text-[13px] font-medium text-[#24322C] dark:text-[#CBD6D1]"
+              >
+                Password
+              </label>
               <div className="relative">
-                <Lock size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none" />
+                <Lock
+                  size={15}
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6B7E76] pointer-events-none"
+                />
                 <Input
                   id="password"
                   type="password"
+                  autoComplete="current-password"
                   placeholder="Enter your password"
                   value={formData.password}
                   onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
                     setFormData({ ...formData, password: e.target.value })
                   }
                   required
-                  className="pl-9 h-11 text-[14px] text-gray-900 bg-white border border-gray-200 rounded-xl focus:border-blue-500 focus:ring-0 placeholder:text-gray-400"
+                  className="pl-10 h-11 text-[14px] text-[#111815] dark:text-[#E7ECE9] bg-[#F9FAF8] dark:bg-[#0C1210] border border-[#D4DCD5] dark:border-[#263530] rounded-xl focus:border-[#0A4D3C] dark:focus:border-[#22A67E] focus:ring-0 placeholder:text-[#8A9B93]"
                 />
               </div>
             </div>
 
-            {/* Submit */}
             <button
               type="submit"
               disabled={loading}
-              className="mt-1 w-full inline-flex items-center justify-center gap-2 bg-gray-950 hover:bg-blue-600 disabled:opacity-50 disabled:cursor-not-allowed text-white text-[14px] font-medium tracking-tight h-11 rounded-xl transition-all duration-200 hover:shadow-[0_4px_16px_rgba(37,99,235,0.3)] group"
+              className="pressable mt-2 w-full inline-flex items-center justify-center gap-2 bg-[#0A4D3C] hover:bg-[#083D30] dark:bg-[#22A67E] dark:hover:bg-[#1B8A68] disabled:opacity-50 disabled:cursor-not-allowed text-white dark:text-[#052B22] text-[14px] font-semibold tracking-tight h-11 rounded-xl group"
             >
               {loading ? (
-                <>
-                  <svg className="animate-spin h-4 w-4 text-white/70" fill="none" viewBox="0 0 24 24">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                    <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
-                  </svg>
-                  Signing in…
-                </>
+                <span>Signing in…</span>
               ) : (
                 <>
-                  Sign in
-                  <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform duration-200" />
+                  <span>Sign in</span>
+                  <ArrowRight
+                    size={15}
+                    className="group-hover:translate-x-0.5 transition-transform duration-150"
+                  />
                 </>
               )}
             </button>
 
-            {/* Divider */}
             <div className="flex items-center gap-3 my-1">
-              <div className="flex-1 h-px bg-gray-200" />
-              <span className="text-[12px] text-gray-400">or</span>
-              <div className="flex-1 h-px bg-gray-200" />
+              <div className="flex-1 h-px bg-[#E5EAE6] dark:bg-[#202D29]" />
+              <span className="text-[12px] text-[#7A8C84]">or</span>
+              <div className="flex-1 h-px bg-[#E5EAE6] dark:bg-[#202D29]" />
             </div>
 
-            {/* Sign up link */}
-            <p className="text-center text-[13px] text-gray-500">
-              Don't have an account?{" "}
+            <p className="text-center text-[13.5px] text-[#55665F] dark:text-[#92A69E]">
+              New to MoneyTxn?{" "}
               <Link
                 href="/signup"
-                className="text-blue-600 hover:text-blue-700 font-medium transition-colors"
+                className="text-[#0A4D3C] dark:text-[#22A67E] hover:underline font-semibold"
               >
-                Create one free
+                Open an INR wallet
               </Link>
             </p>
-
           </form>
-
-          {/* Security note */}
-          <div className="mt-8 flex items-center justify-center gap-1.5">
-            <Shield size={11} className="text-gray-300" />
-            <span className="text-[11.5px] text-gray-400">Secured with 256-bit encryption</span>
-          </div>
-
         </div>
       </div>
     </div>

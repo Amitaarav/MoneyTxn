@@ -1,3 +1,197 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --accent-mint: #0A4D3C;
+  --accent-mint-bright: #22A67E;
+  --accent-brass: #D97706;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    caret-color: var(--accent-mint);
+  }
+
+  .dark html,
+  html.dark {
+    caret-color: var(--accent-mint-bright);
+  }
+
+  ::selection {
+    background-color: rgba(10, 77, 60, 0.16);
+    color: #083D30;
+  }
+
+  .dark ::selection {
+    background-color: rgba(34, 166, 126, 0.28);
+    color: #ECFDF5;
+  }
+
+  :focus-visible {
+    outline: 2px solid #0E624D;
+    outline-offset: 2px;
+  }
+
+  .dark :focus-visible {
+    outline-color: #22A67E;
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+
+  /* Palette-matched scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #CBD2CC;
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background: #24312D;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #98A59C;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: #364A44;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+/* Ledger financial numerals */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile press feedback for interactive controls */
+.pressable {
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 180ms var(--ease-out);
+}
+
+.pressable:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+/* Gate hover-lift effects to fine pointer devices */
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift {
+    transition:
+      transform 190ms var(--ease-out),
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      box-shadow 200ms var(--ease-out);
+  }
+
+  .hover-lift:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+
+  .hover-lift:active:not(:disabled) {
+    transform: scale(0.975);
+  }
+}
+
+/* Hero focal entrance */
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero-stagger {
+  animation: hero-enter 440ms var(--ease-out) both;
+}
+
+/* Subtle panel/state cross-enter */
+@keyframes panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-enter {
+  animation: panel-enter 180ms var(--ease-out) both;
+}
+
+/* Mobile drawer transition */
+.drawer-panel {
+  transition: transform 360ms var(--ease-drawer);
+}
+
+.drawer-backdrop {
+  transition: opacity 240ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-stagger,
+  .panel-enter {
+    animation-name: reduced-fade;
+    animation-duration: 180ms;
+    animation-delay: 0ms !important;
+  }
+
+  .pressable,
+  .hover-lift,
+  .drawer-panel,
+  .drawer-backdrop {
+    transition-duration: 140ms !important;
+  }
+
+  .hover-lift:hover:not(:disabled),
+  .pressable:active:not(:disabled),
+  .hover-lift:active:not(:disabled) {
+    transform: none !important;
+  }
+}
+
+@keyframes reduced-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

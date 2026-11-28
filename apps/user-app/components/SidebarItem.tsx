@@ -7,40 +7,42 @@ interface SidebarItemProps {
   href: string;
   title: string;
   icon: React.ReactNode;
+  onNavigate?: () => void;
 }
 
-export const SidebarItem = ({ href, title, icon }: SidebarItemProps) => {
+export const SidebarItem = ({ href, title, icon, onNavigate }: SidebarItemProps) => {
   const router = useRouter();
   const pathname = usePathname();
   const isSelected = pathname === href;
 
   return (
-    <div
-      onClick={() => router.push(href)}
-      className={`mx-2 my-0.5 px-3 py-2.5 rounded-xl cursor-pointer transition-all duration-150 flex items-center gap-3 group
-        ${isSelected
-          ? "bg-blue-600 text-white"
-          : "text-gray-500 hover:text-white hover:bg-white/[0.06]"
-        }`}
+    <button
+      type="button"
+      onClick={() => {
+        router.push(href);
+        onNavigate?.();
+      }}
+      className={`pressable w-full text-left px-3.5 py-2.5 rounded-xl cursor-pointer flex items-center gap-3 group ${
+        isSelected
+          ? "bg-[#0A4D3C] dark:bg-[#22A67E] text-white dark:text-[#052B22] font-semibold"
+          : "text-[#42524B] hover:text-[#111815] hover:bg-[#DFE4DC] dark:text-[#9CB0A7] dark:hover:text-[#E7ECE9] dark:hover:bg-[#17211E]"
+      }`}
     >
-      {/* Icon */}
-      <div className={`flex-shrink-0 transition-colors duration-150
-        ${isSelected ? "text-white" : "text-gray-600 group-hover:text-white"}`}
+      <div
+        className={`flex-shrink-0 w-5 h-5 flex items-center justify-center transition-colors duration-150 ${
+          isSelected
+            ? "text-white dark:text-[#052B22]"
+            : "text-[#55665F] group-hover:text-[#111815] dark:text-[#7E948B] dark:group-hover:text-[#E7ECE9]"
+        }`}
       >
         {icon}
       </div>
 
-      {/* Label */}
-      <span className={`text-[13.5px] font-medium tracking-tight transition-colors duration-150
-        ${isSelected ? "text-white" : "text-gray-500 group-hover:text-white"}`}
-      >
-        {title}
-      </span>
+      <span className="text-[13.5px] tracking-tight">{title}</span>
 
-      {/* Active dot */}
       {isSelected && (
-        <span className="ml-auto w-1 h-1 rounded-full bg-white/60 flex-shrink-0" />
+        <span className="ml-auto w-1.5 h-1.5 rounded-full bg-white/80 dark:bg-[#052B22]/75 flex-shrink-0" />
       )}
-    </div>
+    </button>
   );
 };

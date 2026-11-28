@@ -7,79 +7,53 @@ export default async function P2PPage() {
   const transfers = await getP2PTransfers();
 
   return (
-    <div className="max-w-[1080px] mx-auto px-6 py-8 flex flex-col gap-6">
-
-      {/* ── Page header ── */}
+    <div className="max-w-5xl flex flex-col gap-6">
       <div>
-        <p className="text-[10.5px] font-semibold tracking-[0.1em] uppercase text-blue-600 mb-2">
-          Transfers
-        </p>
-        <h1
-          className="text-[28px] font-normal text-gray-950 tracking-tight leading-tight mb-1"
-          style={{ fontFamily: "'Georgia', serif" }}
-        >
-          P2P <em className="italic text-blue-600">transfers.</em>
+        <h1 className="font-display text-[28px] font-semibold text-[#111815] dark:text-[#E7ECE9] tracking-tight leading-tight">
+          P2P Transfers
         </h1>
-        <p className="text-[14px] text-gray-400 font-light">
-          Send money to friends and family instantly, anywhere.
+        <p className="mt-1 text-[14px] text-[#55665F] dark:text-[#92A69E]">
+          Send INR directly to any registered +91 mobile number with atomic settlement.
         </p>
       </div>
 
-      {/* ── Main grid ── */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-
-        {/* Left: Send money */}
         <div className="xl:col-span-5 flex flex-col gap-4">
-          <div>
-            <p className="text-[10.5px] font-semibold tracking-[0.1em] uppercase text-gray-400 mb-3">
-              Send funds
-            </p>
-            <div className="border border-gray-200 rounded-2xl bg-white overflow-hidden">
-              <SendMoneyCard />
-            </div>
-          </div>
+          <SendMoneyCard />
 
-          {/* Feature tiles */}
-          <div className="grid grid-cols-2 gap-px bg-gray-200 border border-gray-200 rounded-2xl overflow-hidden">
-            <div className="bg-white p-5 flex flex-col gap-3">
-              <div className="w-9 h-9 rounded-xl bg-emerald-50 flex items-center justify-center">
-                <Zap size={16} className="text-emerald-600" />
+          <div className="grid grid-cols-2 gap-3">
+            <div className="bg-[#FFFFFF] dark:bg-[#111816] border border-[#DCE2DC] dark:border-[#202D29] rounded-2xl p-4 space-y-2">
+              <div className="w-8 h-8 rounded-lg bg-[#EEF6F3] dark:bg-[#132B24] flex items-center justify-center">
+                <Zap size={15} className="text-[#0A4D3C] dark:text-[#6EE7B7]" />
               </div>
-              <div>
-                <h4 className="text-[13px] font-medium text-gray-900 tracking-tight mb-1">
-                  Instant settlement
-                </h4>
-                <p className="text-[12px] text-gray-400 font-light leading-relaxed">
-                  Money lands in the recipient's wallet with zero delays.
-                </p>
-              </div>
+              <h2 className="text-[13px] font-semibold text-[#111815] dark:text-[#E7ECE9]">
+                Instant commit
+              </h2>
+              <p className="text-[12px] text-[#55665F] dark:text-[#92A69E] leading-relaxed">
+                Sender debit and recipient credit happen in one transaction.
+              </p>
             </div>
-            <div className="bg-white p-5 flex flex-col gap-3">
-              <div className="w-9 h-9 rounded-xl bg-blue-50 flex items-center justify-center">
-                <ShieldCheck size={16} className="text-blue-600" />
+
+            <div className="bg-[#FFFFFF] dark:bg-[#111816] border border-[#DCE2DC] dark:border-[#202D29] rounded-2xl p-4 space-y-2">
+              <div className="w-8 h-8 rounded-lg bg-[#EAECE5] dark:bg-[#17211E] flex items-center justify-center">
+                <ShieldCheck
+                  size={15}
+                  className="text-[#0A4D3C] dark:text-[#22A67E]"
+                />
               </div>
-              <div>
-                <h4 className="text-[13px] font-medium text-gray-900 tracking-tight mb-1">
-                  Encrypted & secure
-                </h4>
-                <p className="text-[12px] text-gray-400 font-light leading-relaxed">
-                  256-bit encryption with atomic database transactions.
-                </p>
-              </div>
+              <h2 className="text-[13px] font-semibold text-[#111815] dark:text-[#E7ECE9]">
+                Row-locked
+              </h2>
+              <p className="text-[12px] text-[#55665F] dark:text-[#92A69E] leading-relaxed">
+                PostgreSQL row locks prevent concurrent double-spend races.
+              </p>
             </div>
           </div>
         </div>
 
-        {/* Right: Recent activity */}
-        <div className="xl:col-span-7">
-          <p className="text-[10.5px] font-semibold tracking-[0.1em] uppercase text-gray-400 mb-3">
-            Recent activity
-          </p>
-          <div className="border border-gray-200 rounded-2xl bg-white overflow-hidden">
-            <RecentP2P transfers={transfers} />
-          </div>
+        <div className="xl:col-span-7 border border-[#DCE2DC] dark:border-[#202D29] rounded-2xl bg-[#FFFFFF] dark:bg-[#111816] overflow-hidden">
+          <RecentP2P transfers={transfers} />
         </div>
-
       </div>
     </div>
   );

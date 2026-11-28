@@ -1,209 +1,244 @@
 "use client";
 
-import { ArrowRight, Shield, Zap, DollarSign } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { useEffect, useRef } from "react";
+import { useState } from "react";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2, Clock, Lock, Send, Landmark } from "lucide-react";
 
-export default function HeroSection() {
-  const router = useRouter();
-  const heroRef = useRef<HTMLDivElement>(null);
+const PRESET_AMOUNTS = [500, 1000, 2500, 5000];
 
-  useEffect(() => {
-    const el = heroRef.current;
-    if (!el) return;
-    const children = el.querySelectorAll("[data-animate]");
-    children.forEach((child, i) => {
-      setTimeout(() => {
-        (child as HTMLElement).style.opacity = "1";
-        (child as HTMLElement).style.transform = "translateY(0) scale(1)";
-      }, i * 100);
-    });
-  }, []);
+const formatINR = (amount: number) =>
+  new Intl.NumberFormat("en-IN", {
+    maximumFractionDigits: 0,
+  }).format(amount);
+
+export function HeroSection() {
+  const [mode, setMode] = useState<"p2p" | "onramp">("p2p");
+  const [amount, setAmount] = useState<number>(2500);
+  const [simState, setSimState] = useState<"idle" | "processing" | "success">("idle");
+
+  const runSimulation = () => {
+    setSimState("processing");
+    setTimeout(() => {
+      setSimState("success");
+    }, 650);
+  };
 
   return (
-    <section
-      ref={heroRef}
-      className="relative min-h-screen flex items-center bg-white overflow-hidden py-20 lg:py-28"
-    >
-      {/* Subtle grid background */}
+    <section className="relative bg-[#F5F6F2] dark:bg-[#0A0E0D] border-b border-[#DCE2DC] dark:border-[#1E2A26] overflow-hidden">
+      {/* Subtle ledger rule background */}
       <div
-        className="absolute inset-0 pointer-events-none opacity-40"
+        className="absolute inset-0 pointer-events-none opacity-45 dark:opacity-20"
         style={{
           backgroundImage:
-            "linear-gradient(#e8e8f0 1px, transparent 1px), linear-gradient(90deg, #e8e8f0 1px, transparent 1px)",
-          backgroundSize: "80px 80px",
+            "linear-gradient(to right, rgba(10,77,60,0.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(10,77,60,0.05) 1px, transparent 1px)",
+          backgroundSize: "64px 64px",
         }}
       />
 
-      {/* Glow orbs */}
-      <div className="absolute -top-40 -right-32 w-[600px] h-[600px] rounded-full bg-blue-600/[0.07] blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-40 -left-32 w-[400px] h-[400px] rounded-full bg-blue-400/[0.05] blur-3xl pointer-events-none" />
-
-      <div className="relative z-10 max-w-[1180px] mx-auto px-6 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-center">
-
-          {/* ── Left: Copy ── */}
-          <div className="flex flex-col">
-
-            {/* Trust badge */}
-            <div
-              data-animate
-              style={{ opacity: 0, transform: "translateY(12px)", transition: "opacity 0.6s ease, transform 0.6s ease" }}
-              className="inline-flex items-center gap-2 self-start bg-gray-50 border border-gray-200 rounded-full px-4 py-1.5 mb-10"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-[0_0_0_3px_rgba(16,185,129,0.2)]" />
-              <span className="text-[13px] font-medium text-gray-500 tracking-tight">
-                Trusted by 2M+ users worldwide
-              </span>
-              <span className="bg-blue-600 text-white text-[11px] font-semibold tracking-wide uppercase rounded-full px-2.5 py-0.5">
-                Licensed
-              </span>
-            </div>
-
-            {/* Heading — Georgia for editorial serif feel */}
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left column: Persuade copy & primary action */}
+          <div className="lg:col-span-7 space-y-6">
             <h1
-              data-animate
-              style={{
-                opacity: 0,
-                transform: "translateY(16px)",
-                transition: "opacity 0.7s ease, transform 0.7s ease",
-                fontFamily: "'Georgia', 'Times New Roman', serif",
-                fontSize: "clamp(44px, 6.5vw, 84px)",
-                lineHeight: 1.04,
-                letterSpacing: "-0.03em",
-              }}
-              className="font-normal text-gray-950 mb-7"
+              className="hero-stagger font-display font-semibold text-[#111815] dark:text-[#E7ECE9] text-[40px] sm:text-[54px] lg:text-[62px] leading-[1.04] tracking-[-0.03em] text-balance"
+              style={{ animationDelay: "0ms" }}
             >
-              Send money{" "}
-              <em className="text-blue-600">instantly,</em>
-              <br />
-              anywhere.
+              Move INR with{" "}
+              <span className="text-[#0A4D3C] dark:text-[#22A67E]">
+                ledger certainty.
+              </span>
             </h1>
 
-            {/* Subtext */}
             <p
-              data-animate
-              style={{ opacity: 0, transform: "translateY(16px)", transition: "opacity 0.7s ease, transform 0.7s ease" }}
-              className="text-[17px] leading-relaxed text-gray-400 font-light max-w-[520px] mb-11"
+              className="hero-stagger text-[16px] sm:text-[18px] text-[#42524B] dark:text-[#9FB2AA] leading-relaxed max-w-[60ch]"
+              style={{ animationDelay: "70ms" }}
             >
-              Fast, secure transfers to 190+ countries. No hidden fees, no
-              delays — your money moves the moment you send it.
+              A phone-first Indian Rupee wallet built for instant peer-to-peer transfers, verified bank ramps, and zero-ambiguity settlement. Every rupee is stored in paise and moved inside atomic PostgreSQL transactions.
             </p>
 
-            {/* CTAs */}
             <div
-              data-animate
-              style={{ opacity: 0, transform: "translateY(16px)", transition: "opacity 0.7s ease, transform 0.7s ease" }}
-              className="flex flex-col sm:flex-row gap-3 mb-16"
+              className="hero-stagger flex flex-wrap items-center gap-3.5 pt-2"
+              style={{ animationDelay: "130ms" }}
             >
-              <button
-                onClick={() => router.push("/signup")}
-                className="inline-flex items-center justify-center gap-2.5 bg-gray-950 hover:bg-blue-600 text-white text-[15px] font-medium tracking-tight px-7 py-3.5 rounded-full transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_28px_rgba(37,99,235,0.25)] group"
+              <Link
+                href="/signup"
+                className="pressable inline-flex items-center gap-2 bg-[#0A4D3C] hover:bg-[#083D30] dark:bg-[#22A67E] dark:hover:bg-[#1B8A68] text-white dark:text-[#052B22] text-[15px] font-semibold px-6 py-3.5 rounded-full group"
               >
-                Send Money Now
-                <ArrowRight size={15} className="group-hover:translate-x-0.5 transition-transform duration-200" />
-              </button>
-              <button className="inline-flex items-center justify-center gap-2 bg-white hover:bg-gray-50 text-gray-600 hover:text-gray-900 text-[15px] font-normal tracking-tight px-7 py-3.5 rounded-full border border-gray-200 hover:border-gray-400 transition-all duration-200 hover:-translate-y-0.5">
-                Track a Transfer
-              </button>
+                <span>Open INR wallet</span>
+                <ArrowRight
+                  size={16}
+                  className="group-hover:translate-x-0.5 transition-transform duration-150"
+                />
+              </Link>
+
+              <Link
+                href="/signin"
+                className="pressable inline-flex items-center gap-2 bg-[#FFFFFF] dark:bg-[#111816] border border-[#CBD4CC] dark:border-[#263530] hover:border-[#0A4D3C] dark:hover:border-[#22A67E] text-[#111815] dark:text-[#E7ECE9] text-[15px] font-medium px-6 py-3.5 rounded-full"
+              >
+                <span>Sign in</span>
+              </Link>
             </div>
 
-            {/* Feature stat cells */}
             <div
-              data-animate
-              style={{ opacity: 0, transform: "translateY(16px)", transition: "opacity 0.7s ease, transform 0.7s ease" }}
-              className="grid grid-cols-3 border border-gray-200 rounded-2xl overflow-hidden divide-x divide-gray-200"
+              className="hero-stagger pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-[#55665F] dark:text-[#8CA097]"
+              style={{ animationDelay: "180ms" }}
             >
-              <div className="bg-white p-5 flex flex-col gap-1">
-                <div className="w-9 h-9 rounded-[10px] bg-emerald-50 flex items-center justify-center mb-2">
-                  <Zap size={17} className="text-emerald-500" />
-                </div>
-                <div className="text-[13px] font-medium text-gray-900 tracking-tight">Instant</div>
-                <div className="text-[12px] text-gray-400 leading-snug">Arrives in seconds</div>
-              </div>
-              <div className="bg-white p-5 flex flex-col gap-1">
-                <div className="w-9 h-9 rounded-[10px] bg-blue-50 flex items-center justify-center mb-2">
-                  <Shield size={17} className="text-blue-600" />
-                </div>
-                <div className="text-[13px] font-medium text-gray-900 tracking-tight">Secure</div>
-                <div className="text-[12px] text-gray-400 leading-snug">256-bit encryption</div>
-              </div>
-              <div className="bg-white p-5 flex flex-col gap-1">
-                <div className="w-9 h-9 rounded-[10px] bg-amber-50 flex items-center justify-center mb-2">
-                  <DollarSign size={17} className="text-amber-500" />
-                </div>
-                <div className="text-[13px] font-medium text-gray-900 tracking-tight">Low Fees</div>
-                <div className="text-[12px] text-gray-400 leading-snug">From just $2.99</div>
-              </div>
+              <span className="inline-flex items-center gap-1.5">
+                <Lock size={13} className="text-[#0A4D3C] dark:text-[#22A67E]" />
+                <span>Row-level PostgreSQL locks</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 tabular-nums">
+                <CheckCircle2 size={13} className="text-[#0A4D3C] dark:text-[#22A67E]" />
+                <span>Paise-exact integer accounting (₹1 = 100p)</span>
+              </span>
             </div>
           </div>
 
-          {/* ── Right: Transfer preview card ── */}
+          {/* Right column: Working INR Settlement Simulator */}
           <div
-            data-animate
-            style={{ opacity: 0, transform: "translateY(20px) scale(0.98)", transition: "opacity 0.8s ease, transform 0.8s ease" }}
+            className="lg:col-span-5 hero-stagger"
+            style={{ animationDelay: "120ms" }}
           >
-            <div className="bg-white border border-gray-200 rounded-[20px] p-7 shadow-[0_2px_40px_rgba(10,10,15,0.06),0_0_0_0.5px_rgba(10,10,15,0.04)]">
-
-              <p className="text-[11px] font-semibold tracking-[0.08em] uppercase text-gray-400 mb-5">
-                Quick Transfer
-              </p>
-
-              {/* Amount display */}
-              <div
-                className="text-[52px] font-normal leading-none text-gray-950 mb-1"
-                style={{ fontFamily: "'Georgia', serif", letterSpacing: "-0.04em" }}
-              >
-                $1,250.00
-              </div>
-              <p className="text-[13px] text-gray-400 mb-6">≈ ₹1,04,025.00 INR</p>
-
-              {/* Route row */}
-              <div className="flex items-center gap-2.5 mb-6">
-                <div className="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-full px-3.5 py-2 text-[13px] font-medium text-gray-900 flex-1 min-w-0">
-                  🇺🇸 <span className="truncate">United States</span>
+            <div className="bg-[#FFFFFF] dark:bg-[#111816] border border-[#D4DCD5] dark:border-[#202D29] rounded-2xl p-6 shadow-[0_14px_40px_rgba(10,45,35,0.08)] dark:shadow-none">
+              <div className="flex items-center justify-between pb-4 border-b border-[#EAECE5] dark:border-[#1E2A26]">
+                <div>
+                  <div className="text-[14px] font-semibold text-[#111815] dark:text-[#E7ECE9]">
+                    Live Settlement Preview
+                  </div>
+                  <div className="text-[12px] text-[#64766E] dark:text-[#8CA097]">
+                    Interactive simulation of MoneyTxn state flow
+                  </div>
                 </div>
-                <div className="w-8 h-8 rounded-full bg-gray-50 border border-gray-200 flex items-center justify-center flex-shrink-0">
-                  <ArrowRight size={13} className="text-gray-400" />
-                </div>
-                <div className="flex items-center gap-2 bg-gray-50 border border-gray-200 rounded-full px-3.5 py-2 text-[13px] font-medium text-gray-900 flex-1 min-w-0">
-                  🇮🇳 <span className="truncate">India</span>
-                </div>
+                <span className="font-mono text-[11px] px-2.5 py-1 rounded-full bg-[#EEF6F3] dark:bg-[#132B24] text-[#0A4D3C] dark:text-[#6EE7B7] border border-[#CBE4DA] dark:border-[#1E473A]">
+                  INR · ₹
+                </span>
               </div>
 
-              {/* Rate rows */}
-              <div className="space-y-2 mb-5">
-                <div className="flex items-center justify-between bg-gray-50 rounded-xl px-4 py-3">
-                  <span className="text-[13px] text-gray-400">Exchange rate</span>
-                  <span className="text-[13px] font-medium text-gray-900">1 USD = 83.22 INR</span>
-                </div>
-                <div className="flex items-center justify-between bg-gray-50 rounded-xl px-4 py-3">
-                  <span className="text-[13px] text-gray-400">Transfer fee</span>
-                  <span className="text-[13px] font-medium text-emerald-500">$2.99</span>
-                </div>
-                <div className="flex items-center justify-between bg-gray-50 rounded-xl px-4 py-3">
-                  <span className="text-[13px] text-gray-400">Estimated arrival</span>
-                  <span className="text-[13px] font-medium text-gray-900">~30 seconds</span>
-                </div>
+              {/* Mode switch */}
+              <div className="grid grid-cols-2 gap-2 mt-4 p-1 rounded-xl bg-[#EAECE5] dark:bg-[#0C1210]">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMode("p2p");
+                    setSimState("idle");
+                  }}
+                  className={`pressable flex items-center justify-center gap-1.5 py-2 rounded-lg text-[13px] font-medium ${
+                    mode === "p2p"
+                      ? "bg-[#FFFFFF] dark:bg-[#17211E] text-[#111815] dark:text-[#E7ECE9] shadow-sm"
+                      : "text-[#55665F] dark:text-[#8CA097]"
+                  }`}
+                >
+                  <Send size={13} />
+                  <span>P2P Send</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMode("onramp");
+                    setSimState("idle");
+                  }}
+                  className={`pressable flex items-center justify-center gap-1.5 py-2 rounded-lg text-[13px] font-medium ${
+                    mode === "onramp"
+                      ? "bg-[#FFFFFF] dark:bg-[#17211E] text-[#111815] dark:text-[#E7ECE9] shadow-sm"
+                      : "text-[#55665F] dark:text-[#8CA097]"
+                  }`}
+                >
+                  <Landmark size={13} />
+                  <span>Bank OnRamp</span>
+                </button>
               </div>
 
-              {/* Send CTA */}
-              <button
-                onClick={() => router.push("/signup")}
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white text-[15px] font-medium tracking-tight py-3.5 rounded-xl flex items-center justify-center gap-2 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_20px_rgba(37,99,235,0.3)]"
-              >
-                Send $1,250.00
-                <ArrowRight size={15} />
-              </button>
+              {/* Target & Amount */}
+              <div className="mt-5 space-y-4">
+                <div className="flex items-center justify-between text-[13px]">
+                  <span className="text-[#55665F] dark:text-[#8CA097]">
+                    {mode === "p2p" ? "Recipient mobile" : "Source bank rail"}
+                  </span>
+                  <span className="font-medium text-[#111815] dark:text-[#E7ECE9] tabular-nums">
+                    {mode === "p2p" ? "+91 98201 44190" : "HDFC NetBanking"}
+                  </span>
+                </div>
 
-              {/* Security note */}
-              <p className="text-center text-[12px] text-gray-400 mt-4 flex items-center justify-center gap-1.5">
-                <Shield size={11} className="text-gray-300" />
-                Secured with 256-bit encryption
-              </p>
+                <div>
+                  <div className="flex items-baseline justify-between mb-2">
+                    <span className="text-[13px] text-[#55665F] dark:text-[#8CA097]">
+                      Amount (INR)
+                    </span>
+                    <span className="font-display text-[32px] font-semibold text-[#111815] dark:text-[#E7ECE9] tabular-nums tracking-tight">
+                      ₹{formatINR(amount)}
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-4 gap-2">
+                    {PRESET_AMOUNTS.map((val) => (
+                      <button
+                        key={val}
+                        type="button"
+                        onClick={() => {
+                          setAmount(val);
+                          setSimState("idle");
+                        }}
+                        className={`pressable py-2 rounded-lg text-[12.5px] font-medium tabular-nums border ${
+                          amount === val
+                            ? "bg-[#EEF6F3] dark:bg-[#132B24] border-[#0A4D3C] dark:border-[#22A67E] text-[#0A4D3C] dark:text-[#6EE7B7]"
+                            : "bg-[#F9FAF8] dark:bg-[#0C1210] border-[#DCE2DC] dark:border-[#24312D] text-[#42524B] dark:text-[#9FB2AA]"
+                        }`}
+                      >
+                        ₹{formatINR(val)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Ledger state readout */}
+                <div className="rounded-xl bg-[#F5F6F2] dark:bg-[#0C1210] border border-[#E2E7E2] dark:border-[#1E2A26] p-3.5 space-y-2">
+                  <div className="flex items-center justify-between text-[12px]">
+                    <span className="text-[#55665F] dark:text-[#8CA097]">
+                      Stored integer unit
+                    </span>
+                    <span className="font-mono text-[#111815] dark:text-[#E7ECE9] tabular-nums">
+                      {formatINR(amount * 100)} paise
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between text-[12px]">
+                    <span className="text-[#55665F] dark:text-[#8CA097]">
+                      Ledger status
+                    </span>
+                    {simState === "idle" && (
+                      <span className="font-medium text-[#42524B] dark:text-[#9FB2AA]">
+                        Ready to commit
+                      </span>
+                    )}
+                    {simState === "processing" && (
+                      <span className="panel-enter inline-flex items-center gap-1.5 font-medium text-[#B45309] dark:text-[#FBBF24]">
+                        <Clock size={12} />
+                        Processing (Locking row)
+                      </span>
+                    )}
+                    {simState === "success" && (
+                      <span className="panel-enter inline-flex items-center gap-1.5 font-semibold text-[#0A4D3C] dark:text-[#34D399]">
+                        <CheckCircle2 size={12} />
+                        Success · Atomic Commit
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={runSimulation}
+                  disabled={simState === "processing"}
+                  className="pressable w-full h-11 rounded-xl bg-[#0A4D3C] hover:bg-[#083D30] dark:bg-[#22A67E] dark:hover:bg-[#1B8A68] text-white dark:text-[#052B22] text-[14px] font-semibold flex items-center justify-center gap-2 disabled:opacity-60"
+                >
+                  {simState === "processing"
+                    ? "Acquiring PostgreSQL lock…"
+                    : simState === "success"
+                      ? "Run another simulation"
+                      : `Simulate ₹${formatINR(amount)} ${mode === "p2p" ? "transfer" : "deposit"}`}
+                </button>
+              </div>
             </div>
           </div>
-
         </div>
       </div>
     </section>
