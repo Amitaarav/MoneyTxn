@@ -1,79 +1,84 @@
-import { UserPlus, CreditCard, Send, CheckCircle } from 'lucide-react';
+import { Landmark, Send, History } from "lucide-react";
 
-export default function HowItWorks() {
-  const steps = [
-    {
-      icon: UserPlus,
-      title: "Sign Up",
-      description: "Create your free account in just 2 minutes with basic information verification.",
-      step: "01"
-    },
-    {
-      icon: CreditCard,
-      title: "Add Payment Method",
-      description: "Securely connect your bank account, card, or digital wallet to fund transfers.",
-      step: "02"
-    },
-    {
-      icon: Send,
-      title: "Send Money",
-      description: "Enter recipient details, amount, and hit send. It's that simple and fast.",
-      step: "03"
-    },
-    {
-      icon: CheckCircle,
-      title: "Money Delivered",
-      description: "Your recipient receives the money instantly or within minutes worldwide.",
-      step: "04"
-    }
-  ];
+const steps = [
+  {
+    step: "1",
+    icon: Landmark,
+    title: "Add INR from your bank",
+    description:
+      "Initiate an OnRamp deposit from HDFC or Axis. MoneyTxn creates a Processing ledger entry with a unique token and credits your wallet once the bank webhook confirms settlement.",
+    stateTag: "Processing → Success",
+  },
+  {
+    step: "2",
+    icon: Send,
+    title: "Pay any +91 mobile number",
+    description:
+      "Send INR directly to another registered user by phone number. Both sender debit and receiver credit commit together inside one atomic PostgreSQL transaction.",
+    stateTag: "Atomic P2P Commit",
+  },
+  {
+    step: "3",
+    icon: History,
+    title: "Withdraw or audit anytime",
+    description:
+      "Move funds back to your bank via OffRamp—amount is locked upfront while the bank processes payout, and every rupee remains traceable in your ledger history.",
+    stateTag: "Locked → Settled / Reversed",
+  },
+];
 
+export function HowItWorkSection() {
   return (
-    <section className="py-24 bg-white">
+    <section
+      id="how-it-works"
+      className="bg-[#FFFFFF] dark:bg-[#111816] py-16 sm:py-24 border-b border-[#DCE2DC] dark:border-[#1E2A26]"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent text-3xl md:text-5xl font-bold text-gray-900 mb-6">
-            How It Works ?
+        <div className="max-w-2xl mb-12">
+          <h2 className="font-display text-[32px] sm:text-[40px] font-semibold text-[#111815] dark:text-[#E7ECE9] leading-[1.12] tracking-tight">
+            How every rupee moves through MoneyTxn
           </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Sending money internationally has never been easier. 
-            Follow these simple steps to transfer money in minutes.
+          <p className="mt-3 text-[15.5px] text-[#42524B] dark:text-[#9FB2AA] leading-relaxed">
+            Three straightforward stages from bank deposit to instant P2P transfer and auditable payout.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {steps.map((step, index) => (
-            <div key={index} className="relative text-center group">
-              {/* Connection Line */}
-              {index < steps.length - 1 && (
-                <div className="hidden lg:block absolute top-20 left-full w-full h-0.5 bg-gradient-to-r from-blue-200 to-purple-200 -translate-x-1/2 z-0"></div>
-              )}
-              
-              <div className="relative z-10">
-                <div className="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-red-500 to-purple-600 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
-                  <step.icon className="h-10 w-10 text-white" />
-                </div>
-                
-                <div className="absolute -top-2 -right-2 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md border-2 border-blue-500">
-                  <span className="text-sm font-bold text-blue-600">{step.step}</span>
-                </div>
-                
-                <h3 className="text-xl font-semibold text-gray-900 mb-4">
-                  {step.title}
-                </h3>
-                <p className="text-gray-600 leading-relaxed">
-                  {step.description}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {steps.map((item) => {
+            const Icon = item.icon;
+            return (
+              <div
+                key={item.step}
+                className="bg-[#F5F6F2] dark:bg-[#0C1210] border border-[#DCE2DC] dark:border-[#202D29] rounded-2xl p-6 flex flex-col justify-between gap-6"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between">
+                    <div className="w-10 h-10 rounded-xl bg-[#0A4D3C] dark:bg-[#22A67E] text-white dark:text-[#052B22] flex items-center justify-center">
+                      <Icon size={18} />
+                    </div>
+                    <span className="font-mono text-[12px] font-semibold text-[#55665F] dark:text-[#8CA097]">
+                      Step {item.step} of 3
+                    </span>
+                  </div>
 
-        <div className="text-center mt-16">
-          <div className="inline-flex items-center gap-2 bg-green-50 text-green-700 px-6 py-3 rounded-full border border-green-200">
-            <CheckCircle className="h-5 w-5" />
-            <span className="font-medium">Average transfer time: 30 seconds</span>
-          </div>
+                  <div className="space-y-2">
+                    <h3 className="font-display text-[20px] font-semibold text-[#111815] dark:text-[#E7ECE9] tracking-tight">
+                      {item.title}
+                    </h3>
+                    <p className="text-[14px] text-[#42524B] dark:text-[#9FB2AA] leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="pt-4 border-t border-[#E2E7E2] dark:border-[#1E2A26]">
+                  <span className="font-mono text-[11.5px] text-[#0A4D3C] dark:text-[#6EE7B7]">
+                    {item.stateTag}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

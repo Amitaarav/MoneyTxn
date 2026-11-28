@@ -1,75 +1,83 @@
-import { Globe, Clock, Users, CreditCard, Smartphone, HeadphonesIcon } from 'lucide-react';
+import { ShieldCheck, Database, Webhook, GitCommitHorizontal } from "lucide-react";
 
-export default function FeaturesSection() {
-  const features = [
-    {
-      icon: Globe,
-      title: "Global Reach",
-      description: "Send money to over 190 countries and territories worldwide with competitive exchange rates.",
-      color: "text-blue-500"
-    },
-    {
-      icon: Clock,
-      title: "24/7 Service",
-      description: "Transfer money anytime, anywhere. Our service never sleeps, so your money is always moving.",
-      color: "text-green-500"
-    },
-    {
-      icon: Users,
-      title: "Trusted by Millions",
-      description: "Over 50 million customers trust us with their money transfers across the globe.",
-      color: "text-purple-500"
-    },
-    {
-      icon: CreditCard,
-      title: "Multiple Payment Options",
-      description: "Pay with credit card, debit card, bank transfer, or digital wallet - whatever works for you.",
-      color: "text-orange-500"
-    },
-    {
-      icon: Smartphone,
-      title: "Mobile First",
-      description: "Our mobile app makes sending money as easy as sending a text message.",
-      color: "text-pink-500"
-    },
-    {
-      icon: HeadphonesIcon,
-      title: "Expert Support",
-      description: "Get help when you need it with our award-winning customer support team.",
-      color: "text-indigo-500"
-    }
-  ];
+const specs = [
+  {
+    icon: Database,
+    title: "Paise-Exact Integer Accounting",
+    detail:
+      "Every wallet balance, P2P transfer, and bank ramp is stored as an integer in paise (₹1 = 100 paise), eliminating IEEE-754 floating-point rounding drift.",
+    primitive: "Int (paise)",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Row-Level Atomic P2P Locks",
+    detail:
+      "Peer-to-peer transfers acquire PostgreSQL SELECT ... FOR UPDATE locks inside a single ACID transaction so concurrent sends can never double-spend.",
+    primitive: "SELECT FOR UPDATE",
+  },
+  {
+    icon: Webhook,
+    title: "HMAC-Verified Bank Callbacks",
+    detail:
+      "OnRamp deposits and OffRamp payouts settle through an Express webhook handler that validates bank tokens and idempotency keys before mutating balances.",
+    primitive: "bank-webhook-handler",
+  },
+  {
+    icon: GitCommitHorizontal,
+    title: "Explicit Four-State Lifecycle",
+    detail:
+      "Transactions never vanish into vague pending limbo. Every ramp carries an explicit Processing, Success, Failure, or Reversed state in the ledger.",
+    primitive: "RampStatus Enum",
+  },
+];
 
+export function FeatureSection() {
   return (
-    <section className="bg-gray-50">
+    <section
+      id="ledger-guarantees"
+      className="bg-[#0A3D30] dark:bg-[#0B221B] text-white py-16 sm:py-24 border-b border-[#125242] dark:border-[#14332A]"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent p-2 rounded-full w-auto text-3xl md:text-5xl font-bold text-gray-900 mb-6">
-            Why Choose Our Platform?
-          </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            We've built the most comprehensive money transfer platform with features 
-            designed to make your life easier and your transfers more secure.
-          </p>
-        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Left thesis */}
+          <div className="lg:col-span-5 space-y-4">
+            <h2 className="font-display text-[32px] sm:text-[40px] font-semibold leading-[1.1] tracking-tight text-white">
+              Engineered like a bank ledger, not a cosmetic wrapper.
+            </h2>
+            <p className="text-[15.5px] text-[#B7D7CC] leading-relaxed max-w-[46ch]">
+              In Indian digital payments, trust is won when a ₹500 transfer or ₹50,000 bank withdrawal behaves predictably under load. MoneyTxn enforces correctness at the database layer.
+            </p>
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {features.map((feature, index) => (
-            <div 
-              key={index}
-              className=" p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 group"
-            >
-              <div className={`w-16 h-16 rounded-full bg-gray-200 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                <feature.icon className={`h-8 w-8 ${feature.color}`} />
-              </div>
-              <h3 className="text-xl font-semibold text-gray-800 mb-4">
-                {feature.title}
-              </h3>
-              <p className="text-gray-400 leading-relaxed">
-                {feature.description}
-              </p>
-            </div>
-          ))}
+          {/* Right specification ledger */}
+          <div className="lg:col-span-7 divide-y divide-white/15 border-t border-b border-white/15">
+            {specs.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="py-5 sm:py-6 flex flex-col sm:flex-row sm:items-start justify-between gap-4"
+                >
+                  <div className="flex items-start gap-3.5">
+                    <div className="w-9 h-9 rounded-lg bg-white/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                      <Icon size={17} className="text-[#6EE7B7]" />
+                    </div>
+                    <div className="space-y-1">
+                      <h3 className="text-[16px] font-semibold text-white">
+                        {item.title}
+                      </h3>
+                      <p className="text-[14px] text-[#C5E0D7] leading-relaxed max-w-[54ch]">
+                        {item.detail}
+                      </p>
+                    </div>
+                  </div>
+                  <span className="font-mono text-[11.5px] text-[#6EE7B7] bg-white/[0.07] border border-white/10 px-2.5 py-1 rounded-md self-start whitespace-nowrap">
+                    {item.primitive}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

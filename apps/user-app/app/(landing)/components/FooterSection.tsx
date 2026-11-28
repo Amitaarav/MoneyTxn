@@ -1,102 +1,100 @@
-import { Smartphone, Mail, MapPin, Facebook, X, Instagram, Linkedin } from 'lucide-react';
-import { FiLinkedin, FiFacebook, FiTwitter, FiInstagram } from "react-icons/fi";
-import { useRouter } from "next/navigation"
-export default function Footer() {
-  const router = useRouter();
+import Link from "next/link";
+
+export function FooterSection() {
   return (
-    <footer className="bg-gray-900 text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* Company Info */}
-          <div className="space-y-6">
-            <div>
-              <h3 className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-                MoneyTXN
-              </h3>
-              <p className="text-gray-400 mt-4 leading-relaxed">
-                The world's most trusted platform for international money transfers. 
-                Fast, secure, and affordable.
-              </p>
+    <footer className="bg-[#F5F6F2] dark:bg-[#0A0E0D] py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 pb-8 border-b border-[#DCE2DC] dark:border-[#1E2A26]">
+          <div className="space-y-2 max-w-sm">
+            <div className="flex items-center gap-2.5">
+              <div className="w-7 h-7 rounded-lg bg-[#0A4D3C] dark:bg-[#22A67E] flex items-center justify-center">
+                <span className="font-display text-white dark:text-[#052B22] text-[14px] font-bold leading-none">
+                  ₹
+                </span>
+              </div>
+              <span className="font-display text-[17px] font-semibold text-[#111815] dark:text-[#E7ECE9] tracking-tight">
+                Money<span className="text-[#0E624D] dark:text-[#22A67E]">Txn</span>
+              </span>
             </div>
-            
-            <div className="flex space-x-4">
-                <FiFacebook
-                  onClick={() => window.open("https://www.facebook.com/", "_blank")}
-                  className="h-6 w-6 text-gray-400 hover:text-blue-400 cursor-pointer transition-colors"
-                />
-                <FiTwitter
-                  onClick={() => window.open("https://x.com/AmitAarav1205", "_blank")}
-                  className="h-6 w-6 text-gray-400 hover:text-blue-400 cursor-pointer transition-colors"
-                />
-                <FiInstagram
-                  onClick={() => window.open("http://instagram.com/amitaarav_8/", "_blank")}
-                  className="h-6 w-6 text-gray-400 hover:text-pink-400 cursor-pointer transition-colors"
-                />
-                <FiLinkedin
-                  onClick={() => window.open("https://www.linkedin.com/in/amitkrgupta8", "_blank")}
-                  className="h-6 w-6 text-gray-400 hover:text-blue-400 cursor-pointer transition-colors"
-                />
-              
-              </div>
+            <p className="text-[13px] text-[#55665F] dark:text-[#8CA097] leading-relaxed">
+              Phone-first INR digital wallet, bank ramp callbacks, and atomic PostgreSQL ledger accounting.
+            </p>
           </div>
 
-          {/* Services */}
-          <div>
-            <h4 className="font-semibold text-lg mb-6">Services</h4>
-            <ul className="space-y-3">
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Send Money</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Receive Money</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Track Transfer</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Exchange Rates</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Business Transfers</a></li>
-            </ul>
-          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 text-[13px]">
+            <div className="space-y-2">
+              <div className="font-semibold text-[#111815] dark:text-[#E7ECE9]">Wallet</div>
+              <ul className="space-y-1.5 text-[#55665F] dark:text-[#8CA097]">
+                <li>
+                  <Link href="/dashboard" className="hover:text-[#0A4D3C] dark:hover:text-[#22A67E]">
+                    Dashboard
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/transfer" className="hover:text-[#0A4D3C] dark:hover:text-[#22A67E]">
+                    Add &amp; Withdraw
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/p2p" className="hover:text-[#0A4D3C] dark:hover:text-[#22A67E]">
+                    P2P Send
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/transaction" className="hover:text-[#0A4D3C] dark:hover:text-[#22A67E]">
+                    Transactions
+                  </Link>
+                </li>
+              </ul>
+            </div>
 
-          {/* Support */}
-          <div>
-            <h4 className="font-semibold text-lg mb-6">Support</h4>
-            <ul className="space-y-3">
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Help Center</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Contact Us</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Security</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Privacy Policy</a></li>
-              <li><a href="#" className="text-gray-400 hover:text-white transition-colors">Terms of Service</a></li>
-            </ul>
-          </div>
+            <div className="space-y-2">
+              <div className="font-semibold text-[#111815] dark:text-[#E7ECE9]">Account</div>
+              <ul className="space-y-1.5 text-[#55665F] dark:text-[#8CA097]">
+                <li>
+                  <Link href="/signin" className="hover:text-[#0A4D3C] dark:hover:text-[#22A67E]">
+                    Sign in
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/signup" className="hover:text-[#0A4D3C] dark:hover:text-[#22A67E]">
+                    Open INR wallet
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/profile" className="hover:text-[#0A4D3C] dark:hover:text-[#22A67E]">
+                    Profile
+                  </Link>
+                </li>
+              </ul>
+            </div>
 
-          {/* Contact */}
-          <div>
-            <h4 className="font-semibold text-lg mb-6">Get in Touch</h4>
-            <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <Smartphone className="h-5 w-5 text-blue-400" />
-                <span className="text-gray-400">+1 (555) 123-4567</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <Mail className="h-5 w-5 text-blue-400" />
-                <span className="text-gray-400">support@moneytxn.com</span>
-              </div>
-              <div className="flex items-center gap-3">
-                <MapPin className="h-5 w-5 text-blue-400" />
-                <span className="text-gray-400">Uttar Pradesh, India</span>
-              </div>
+            <div className="space-y-2">
+              <div className="font-semibold text-[#111815] dark:text-[#E7ECE9]">Architecture</div>
+              <ul className="space-y-1.5 text-[#55665F] dark:text-[#8CA097]">
+                <li>
+                  <a href="#how-it-works" className="hover:text-[#0A4D3C] dark:hover:text-[#22A67E]">
+                    Settlement flow
+                  </a>
+                </li>
+                <li>
+                  <a href="#ledger-guarantees" className="hover:text-[#0A4D3C] dark:hover:text-[#22A67E]">
+                    Ledger guarantees
+                  </a>
+                </li>
+                <li>
+                  <a href="#security-roadmap" className="hover:text-[#0A4D3C] dark:hover:text-[#22A67E]">
+                    Security roadmap
+                  </a>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
 
-        <div className="border-t border-gray-800 mt-12 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <p className="text-gray-400 text-sm">
-              © 2025 MoneyTXN. All rights reserved.
-            </p>
-            <div className="flex items-center gap-6 mt-4 md:mt-0">
-              <span className="text-gray-400 text-sm">Licensed and regulated by FinCEN</span>
-              <div className="flex items-center gap-2">
-                <div className="w-2 h-2 bg-green-400 rounded-full"></div>
-                <span className="text-sm text-gray-400">All systems operational</span>
-              </div>
-            </div>
-          </div>
+        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[12.5px] text-[#64766E] dark:text-[#7D9188]">
+          <span>MoneyTxn · Built by Amit Kumar Gupta</span>
+          <span className="font-mono text-[11.5px]">INR (₹) · Paise-Exact PostgreSQL Ledger</span>
         </div>
       </div>
     </footer>
