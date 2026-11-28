@@ -12,28 +12,33 @@ export async function getP2PTransfers() {
     return [];
   }
 
-  const txns = await prisma.p2PTransfer.findMany({
-    where: {
-      OR: [{ fromUserId: userId }, { toUserId: userId }],
-    },
-    include: {
-      fromUser: true,
-      toUser: true,
-    },
-    orderBy: {
-      initiatedAt: "desc",
-    },
-    take: 10,
-  });
+  try {
+    const txns = await prisma.p2PTransfer.findMany({
+      where: {
+        OR: [{ fromUserId: userId }, { toUserId: userId }],
+      },
+      include: {
+        fromUser: true,
+        toUser: true,
+      },
+      orderBy: {
+        initiatedAt: "desc",
+      },
+      take: 10,
+    });
 
-  return txns.map((t) => ({
-    id: t.id,
-    amount: t.amount,
-    timestamp: t.initiatedAt,
-    type: (t.fromUserId === userId ? "sent" : "received") as "sent" | "received",
-    otherUser:
-      t.fromUserId === userId
-        ? t.toUser.name || t.toUser.number
-        : t.fromUser.name || t.fromUser.number,
-  }));
+    return txns.map((t) => ({
+      id: t.id,
+      amount: t.amount,
+      timestamp: t.initiatedAt,
+      type: (t.fromUserId === userId ? "sent" : "received") as "sent" | "received",
+      otherUser:
+        t.fromUserId === userId
+          ? t.toUser.name || t.toUser.number
+          : t.fromUser.name || t.fromUser.number,
+    }));
+  } catch (e) {
+    console.error("Failed to fetch P2P transfers:", e);
+    return [];
+  }
 }

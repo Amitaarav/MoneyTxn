@@ -23,7 +23,11 @@ export default function SignIn() {
         password: formData.password,
       });
       if (res?.error) {
-        toast.error(res.error);
+        toast.error(
+          res.error === "CredentialsSignin"
+            ? "Invalid mobile number or password."
+            : "Unable to sign in right now. Please try again."
+        );
       } else {
         toast.success("Signed in to your INR wallet");
         router.push("/dashboard");

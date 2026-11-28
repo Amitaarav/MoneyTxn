@@ -4,17 +4,25 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "../auth";
 import prisma from "@repo/db/client";
 
+class InsufficientFundsError extends Error {}
+
 export async function createOffRampTransaction(amount: number, provider: string) {
   const session = await getServerSession(authOptions);
 
   if (!session?.user || !session.user?.id) {
     return {
-      message: "User not authenticated",
+      message: "Please sign in to continue.",
+    };
+  }
+
+  const paise = Math.round(amount * 100);
+  if (!Number.isFinite(amount) || paise <= 0 || !provider?.trim()) {
+    return {
+      message: "Please enter a valid withdrawal amount and bank.",
     };
   }
 
   const userId = session.user.id;
-  const paise = Math.round(amount * 100);
   const token =
     Math.random().toString(36).substring(2, 15) +
     Math.random().toString(36).substring(2, 15);
@@ -26,7 +34,7 @@ export async function createOffRampTransaction(amount: number, provider: string)
       });
 
       if (!balance || balance.amount < paise) {
-        throw new Error("Insufficient funds");
+        throw new InsufficientFundsError();
       }
 
       await tx.balance.update({
@@ -53,9 +61,15 @@ export async function createOffRampTransaction(amount: number, provider: string)
     return {
       message: "Off ramp transaction added",
     };
-  } catch (e: any) {
+  } catch (e) {
+    if (e instanceof InsufficientFundsError) {
+      return {
+        message: "Insufficient wallet balance for this withdrawal.",
+      };
+    }
+    console.error("OffRamp transaction failed:", e);
     return {
-      message: e.message || "Error processing withdrawal",
+      message: "Unable to process your withdrawal right now. Please try again.",
     };
   }
 }
