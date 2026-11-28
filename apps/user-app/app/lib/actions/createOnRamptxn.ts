@@ -10,14 +10,14 @@ export async function createOnRampTransaction(amount: number, provider: string) 
 
   if (!session?.user || !session.user?.id) {
     return {
-      message: "User not authenticated",
+      message: "Please sign in to add money.",
     };
   }
 
   const { success } = onRampSchema.safeParse({ amount, provider });
   if (!success) {
     return {
-      message: "Invalid input",
+      message: "Please enter a valid amount and select a bank.",
     };
   }
 
@@ -27,21 +27,28 @@ export async function createOnRampTransaction(amount: number, provider: string) 
 
   const userId = session.user.id;
 
-  await prisma.rampTransaction.create({
-    data: {
-      userId,
-      type: "OnRamp",
-      amount: Math.round(amount * 100),
-      provider: provider.toLowerCase(),
-      status: "Processing",
-      startTime: new Date(),
-      token,
-    },
-  });
+  try {
+    await prisma.rampTransaction.create({
+      data: {
+        userId,
+        type: "OnRamp",
+        amount: Math.round(amount * 100),
+        provider: provider.toLowerCase(),
+        status: "Processing",
+        startTime: new Date(),
+        token,
+      },
+    });
 
-  return {
-    message: "On ramp transaction added",
-    token,
-    userId,
-  };
+    return {
+      message: "On ramp transaction added",
+      token,
+      userId,
+    };
+  } catch (e) {
+    console.error("OnRamp transaction failed:", e);
+    return {
+      message: "Unable to initiate bank transfer right now. Please try again.",
+    };
+  }
 }
