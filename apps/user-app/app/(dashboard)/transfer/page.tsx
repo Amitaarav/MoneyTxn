@@ -30,12 +30,19 @@ async function getOnRampTransactions() {
       orderBy: { startTime: "desc" },
       take: 10,
     });
-    return txns.map((t) => ({
-      time: new Date(t.startTime),
-      amount: t.amount,
-      status: t.status,
-      provider: t.provider,
-    }));
+    return txns.map(
+      (t: {
+        startTime: Date | string;
+        amount: number;
+        status: string;
+        provider: string;
+      }) => ({
+        time: new Date(t.startTime),
+        amount: t.amount,
+        status: t.status,
+        provider: t.provider,
+      })
+    );
   } catch {
     return [];
   }
