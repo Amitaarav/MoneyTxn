@@ -15,15 +15,27 @@ export default function Dashboard() {
   const renderContent = () => {
     switch (activeTab) {
       case 'dashboard':
-        return <DashboardContent />;
+        return (
+          <DashboardContent
+            balance={{ amount: 0, locked: 0 }}
+            recentTransactions={[]}
+            spendingStats={[]}
+          />
+        );
       case 'transactions':
-        return <TransactionsPage />;
+        return <TransactionsPage transactions={[]} />;
       case 'profile':
         return <ProfilePage />;
       case 'settings':
         return <SettingsPage />;
       default:
-        return <DashboardContent />;
+        return (
+          <DashboardContent
+            balance={{ amount: 0, locked: 0 }}
+            recentTransactions={[]}
+            spendingStats={[]}
+          />
+        );
     }
   };
 

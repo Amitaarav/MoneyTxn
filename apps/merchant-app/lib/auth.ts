@@ -39,11 +39,11 @@ export const authOptions: NextAuthOptions = {
           create: {
             email: user.email,
             name: user.name || "",
-            auth_type: account?.provider === "google" ? "Google" : "Github"
+            authType: account?.provider === "google" ? "Google" : "Github"
           },
           update: {
             name: user.name || "",
-            auth_type: account?.provider === "google" ? "Google" : "Github"
+            authType: account?.provider === "google" ? "Google" : "Github"
           }
         });
 
