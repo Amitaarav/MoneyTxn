@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { Input } from "@repo/ui";
 import { toast } from "sonner";
@@ -9,7 +8,6 @@ import Link from "next/link";
 import { ArrowRight, Phone, Lock, ShieldCheck, CheckCircle2 } from "lucide-react";
 
 export default function SignIn() {
-  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({ number: "", password: "" });
 
@@ -30,7 +28,7 @@ export default function SignIn() {
         );
       } else {
         toast.success("Signed in to your INR wallet");
-        router.push("/dashboard");
+        window.location.href = "/dashboard";
       }
     } catch {
       toast.error("Unable to reach authentication service. Please retry.");
