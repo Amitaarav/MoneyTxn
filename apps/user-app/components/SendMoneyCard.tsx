@@ -24,7 +24,7 @@ export function SendMoneyCard() {
     try {
       const res = await p2pTransfer(number, Number(amount) * 100);
       if (res.message === "Transfer successful") {
-        toast.success("INR transfer committed");
+        toast.success("INR sent successfully");
         setNumber("");
         setAmount("");
         window.location.reload();

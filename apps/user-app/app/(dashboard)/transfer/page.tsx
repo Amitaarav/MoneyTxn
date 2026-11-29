@@ -59,7 +59,7 @@ export default async function TransferPage() {
           Bank Transfers
         </h1>
         <p className="mt-1 text-[14px] text-[#55665F] dark:text-[#92A69E]">
-          Add INR to your wallet via OnRamp or request an OffRamp payout to your bank.
+          Add INR from your bank to your wallet or withdraw funds back to your bank.
         </p>
       </div>
 
@@ -109,7 +109,7 @@ export default async function TransferPage() {
                 className="text-[#0A4D3C] dark:text-[#6EE7B7] flex-shrink-0 mt-0.5"
               />
               <p className="text-[12px] text-[#0A4D3C] dark:text-[#D7EDE4] leading-relaxed">
-                All OnRamp &amp; OffRamp entries are tracked in paise with explicit settlement status.
+                All deposits and withdrawals are tracked to the paisa with clear settlement status.
               </p>
             </div>
           </div>

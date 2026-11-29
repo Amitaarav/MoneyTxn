@@ -37,7 +37,7 @@ export const AddMoney = () => {
         return;
       }
       if (provider === "Test Bank") {
-        toast.loading("Simulating bank webhook…");
+        toast.loading("Confirming bank transfer…");
         await new Promise((r) => setTimeout(r, 1000));
         if (result.token && result.userId) {
           await processMockWebhook(result.token, result.userId, (numAmount * 100).toString());
@@ -46,7 +46,7 @@ export const AddMoney = () => {
           window.location.reload();
         } else {
           toast.dismiss();
-          toast.error("Failed to get transaction token");
+          toast.error("Unable to start this transfer. Please try again.");
         }
       } else {
         window.location.href = redirectUrl;

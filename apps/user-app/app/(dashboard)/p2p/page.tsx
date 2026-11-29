@@ -13,7 +13,7 @@ export default async function P2PPage() {
           P2P Transfers
         </h1>
         <p className="mt-1 text-[14px] text-[#55665F] dark:text-[#92A69E]">
-          Send INR directly to any registered +91 mobile number with atomic settlement.
+          Send INR directly to any registered +91 mobile number with instant settlement.
         </p>
       </div>
 
@@ -27,10 +27,10 @@ export default async function P2PPage() {
                 <Zap size={15} className="text-[#0A4D3C] dark:text-[#6EE7B7]" />
               </div>
               <h2 className="text-[13px] font-semibold text-[#111815] dark:text-[#E7ECE9]">
-                Instant commit
+                Instant delivery
               </h2>
               <p className="text-[12px] text-[#55665F] dark:text-[#92A69E] leading-relaxed">
-                Sender debit and recipient credit happen in one transaction.
+                Both sender and recipient balances update together in real time.
               </p>
             </div>
 
@@ -42,10 +42,10 @@ export default async function P2PPage() {
                 />
               </div>
               <h2 className="text-[13px] font-semibold text-[#111815] dark:text-[#E7ECE9]">
-                Row-locked
+                Double-spend protected
               </h2>
               <p className="text-[12px] text-[#55665F] dark:text-[#92A69E] leading-relaxed">
-                PostgreSQL row locks prevent concurrent double-spend races.
+                Every transfer is verified to prevent duplicate or conflicting debits.
               </p>
             </div>
           </div>

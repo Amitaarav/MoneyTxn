@@ -70,8 +70,8 @@ export default function SignupPage() {
           <div className="pt-2 space-y-3 border-t border-white/10">
             {[
               "Instant wallet provisioning with ₹0 setup fee",
-              "Atomic P2P transfers by +91 mobile number",
-              "Full audit trail across OnRamp, OffRamp & P2P",
+              "Instant P2P transfers by +91 mobile number",
+              "Complete history across bank deposits, withdrawals & P2P transfers",
             ].map((point) => (
               <div key={point} className="flex items-start gap-2.5 text-[13px] text-[#D7EDE4]">
                 <CheckCircle2 size={15} className="text-[#6EE7B7] mt-0.5 flex-shrink-0" />
@@ -83,7 +83,7 @@ export default function SignupPage() {
 
         <div className="relative z-10 flex items-center gap-2 text-[12px] text-[#9CC7B8]">
           <ShieldCheck size={14} className="text-[#6EE7B7]" />
-          <span>PostgreSQL ACID isolation · Zero floating-point drift</span>
+          <span>Protected balances · Exact paisa-level accuracy</span>
         </div>
       </div>
 

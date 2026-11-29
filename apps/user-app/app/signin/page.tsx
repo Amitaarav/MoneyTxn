@@ -73,9 +73,9 @@ export default function SignIn() {
 
           <div className="pt-2 space-y-3 border-t border-white/10">
             {[
-              "Paise-exact integer ledger (₹1 = 100 paise)",
-              "Atomic PostgreSQL row locks on every P2P debit",
-              "Explicit Processing, Success & Reversed states",
+              "Exact paisa-level tracking with zero rounding loss",
+              "Protected instant transfers that prevent double-spending",
+              "Clear live status for every transfer from start to settlement",
             ].map((item) => (
               <div key={item} className="flex items-start gap-2.5 text-[13px] text-[#D7EDE4]">
                 <CheckCircle2 size={15} className="text-[#6EE7B7] mt-0.5 flex-shrink-0" />
@@ -87,7 +87,7 @@ export default function SignIn() {
 
         <div className="relative z-10 flex items-center gap-2 text-[12px] text-[#9CC7B8]">
           <ShieldCheck size={14} className="text-[#6EE7B7]" />
-          <span>Bcrypt password hashing · HMAC-verified bank callbacks</span>
+          <span>Protected credentials · Verified bank settlements</span>
         </div>
       </div>
 
